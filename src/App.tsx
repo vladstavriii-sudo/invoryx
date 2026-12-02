@@ -132,5 +132,29 @@ export default function App() {
     };
   }, []);
 
+  useEffect(() => {
+    if (!('IntersectionObserver' in window)) return;
+
+    const text = Array.from(document.querySelectorAll('.site-page :is(h2, h3, p, blockquote)'))
+      .filter(element => !element.closest('.hero, .team-profile, .faq-answer, dialog'));
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.classList.replace('text-reveal-pending', 'text-reveal-visible');
+        observer.unobserve(target);
+      }
+    }, { rootMargin: '0px 0px -6% 0px' });
+
+    text.forEach(element => {
+      element.classList.add('text-reveal-pending');
+      observer.observe(element);
+    });
+
+    return () => {
+      observer.disconnect();
+      text.forEach(element => element.classList.remove('text-reveal-pending', 'text-reveal-visible'));
+    };
+  }, []);
+
   return <div className="site-page" id="top" onClick={openRegistration}><div ref={topBlur} className="viewport-blur viewport-blur-top" aria-hidden="true" /><div ref={bottomBlur} className="viewport-blur viewport-blur-bottom" aria-hidden="true" /><div className="page-rails" aria-hidden="true" /><Header /><Hero /><BrandStrip /><LearnSection /><ProgramSection /><HowItWorks /><TeamPreview /><NextStep /><StudentFeedback /><FAQ /><Registration /><Footer /><RegistrationDialog dialogRef={registrationDialog} onClose={closeRegistration} /></div>;
 }

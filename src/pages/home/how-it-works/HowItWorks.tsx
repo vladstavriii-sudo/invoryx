@@ -1,18 +1,19 @@
+import { RevealWords } from '../../../shared/RevealWords';
 import { useLayoutEffect, useRef } from 'react';
 import type { CSSProperties } from 'react';
 import { Button } from '../../../shared/ui';
 
 const steps = [
   {
-    title: <>Learn The <em>Fundamentals</em></>,
+    title: <><RevealWords text="Learn The" />{' '}<em><RevealWords text="Fundamentals" start={2} /></em></>,
     copy: 'We start with the foundations of trading: market structure, price behavior, and core risk principles.',
   },
   {
-    title: <>Apply Structured <em>Frameworks</em></>,
+    title: <><RevealWords text="Apply Structured" />{' '}<em><RevealWords text="Frameworks" start={2} /></em></>,
     copy: 'You then work with structured trading frameworks and real market examples.',
   },
   {
-    title: <>Refine <em>Execution &amp; Discipline</em></>,
+    title: <><RevealWords text="Refine" />{' '}<em><RevealWords text="Execution & Discipline" start={1} /></em></>,
     copy: 'Improve execution, decision-making, and consistency through structured review.',
   },
 ];
@@ -92,7 +93,7 @@ export function HowItWorks() {
     <section ref={section} className="how-section section-grid" id="how-it-works" aria-labelledby="process-title">
       <ProcessChart />
       <div className="section-title process-intro">
-        <h2 id="process-title">How It <em className="heading-accent">Works</em></h2>
+        <h2 id="process-title"><RevealWords text="How It" />{' '}<em className="heading-accent"><RevealWords text="Works" start={2} /></em></h2>
         <p>A clear and structured learning process designed to build consistent trading skills.</p>
         <Button secondary href="#program">View Program</Button>
       </div>

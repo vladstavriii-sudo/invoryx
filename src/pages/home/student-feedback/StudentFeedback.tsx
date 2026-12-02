@@ -1,3 +1,4 @@
+import { RevealWords } from '../../../shared/RevealWords';
 import { useEffect, useRef, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { Arrow, Button } from '../../../shared/ui';
@@ -74,7 +75,7 @@ export function StudentFeedback() {
       <header className="feedback-header">
         <div className="section-title feedback-intro">
           <span className="feedback-label">Student Feedback</span>
-          <h2 id="feedback-title">Structured Learning.<br /><em className="heading-accent">Real Progress.</em></h2>
+          <h2 id="feedback-title"><RevealWords text="Structured Learning." /><br /><em className="heading-accent"><RevealWords text="Real Progress." start={2} /></em></h2>
           <p>Real feedback from traders focused on long-term consistency.</p>
         </div>
         <div className="feedback-controls">
@@ -85,7 +86,7 @@ export function StudentFeedback() {
       <div className="feedback-track" id="feedback-track" ref={track} tabIndex={0} role="region" aria-label="Student reviews">
         {reviews.map(([name, avatar, copy, role]) => (
           <article className="feedback-card" key={name}>
-            <h3><img className="feedback-avatar" src={avatar} alt="" width="132" height="132" />{name}</h3>
+            <h3><img className="feedback-avatar" src={avatar} alt="" width="132" height="132" /><RevealWords text={name} /></h3>
             <blockquote>“{copy}”</blockquote>
             <p className="feedback-role"><img src={flower} alt="" />{role}</p>
           </article>

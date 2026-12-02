@@ -1,3 +1,4 @@
+import { RevealWords } from '../../../shared/RevealWords';
 import { useEffect, useRef, useState } from 'react';
 import type { RefObject } from 'react';
 import mark from './registration-mark.svg';
@@ -43,7 +44,7 @@ function RegistrationForm({ modal = false }: { modal?: boolean }) {
   return (
     <form className="registration-form" onSubmit={event => event.preventDefault()}>
       {modal ? <img className="registration-modal-mark" src={mark} alt="" /> : <span className="form-badge">Form Registration</span>}
-      <h2 id={modal ? "registration-modal-title" : "registration-title"}>Get <em className="heading-accent">Started</em></h2>
+      <h2 id={modal ? "registration-modal-title" : "registration-title"}><RevealWords text="Get" />{' '}<em className="heading-accent"><RevealWords text="Started" start={1} /></em></h2>
       <p className="registration-intro">Welcome to Invoryx — Let’s get started</p>
       <div className="registration-fields">
         <label className="registration-field">

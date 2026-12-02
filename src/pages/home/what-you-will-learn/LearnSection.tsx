@@ -1,3 +1,4 @@
+import { RevealWords } from '../../../shared/RevealWords';
 import { useEffect, useRef } from 'react';
 import { Button } from '../../../shared/ui';
 import tree from './assets/tree-structure.svg';
@@ -10,10 +11,10 @@ import riskManagement from './assets/risk-management.png';
 import executionProcess from './assets/trade-execution.png';
 
 const learnCards = [
-  ['Core Concept', <><em>Market</em> Structure</>, 'Learn how price moves, forms trends, and reacts to key levels within a structured market environment.', 'Explore Market Structure', 'structure'],
-  ['Frameworks', <>Trading <em>Systems</em></>, 'Build repeatable trading frameworks based on logic, rules, and consistency.', null, 'framework'],
-  ['Risk Control', <><em>Risk</em> Management</>, 'Learn how to control risk, manage position size, and protect capital in every trade.', null, 'risk'],
-  ['Execution Process', <><em>Trade</em> Execution</>, 'Develop a disciplined execution process focused on precision, timing, and consistency.', 'See Execution Process', 'execution'],
+  ['Core Concept', <><em><RevealWords text="Market" /></em>{' '}<RevealWords text="Structure" start={1} /></>, 'Learn how price moves, forms trends, and reacts to key levels within a structured market environment.', 'Explore Market Structure', 'structure'],
+  ['Frameworks', <><RevealWords text="Trading" />{' '}<em><RevealWords text="Systems" start={1} /></em></>, 'Build repeatable trading frameworks based on logic, rules, and consistency.', null, 'framework'],
+  ['Risk Control', <><em><RevealWords text="Risk" /></em>{' '}<RevealWords text="Management" start={1} /></>, 'Learn how to control risk, manage position size, and protect capital in every trade.', null, 'risk'],
+  ['Execution Process', <><em><RevealWords text="Trade" /></em>{' '}<RevealWords text="Execution" start={1} /></>, 'Develop a disciplined execution process focused on precision, timing, and consistency.', 'See Execution Process', 'execution'],
  ] as const;
 
 const artwork = { structure: marketStructure, framework: tradingSystems, risk: riskManagement, execution: executionProcess };
@@ -58,7 +59,7 @@ export function LearnSection() {
   return (
     <section className="learn-section section-grid" id="learn" ref={sectionRef}>
       <div className="section-title">
-        <h2>What You <em className="heading-accent">Will Learn</em></h2>
+        <h2><RevealWords text="What You" />{' '}<em className="heading-accent"><RevealWords text="Will Learn" start={2} /></em></h2>
         <p>Core principles and skills that form a structured, systematic approach to trading.</p>
       </div>
       <div className="learn-grid">

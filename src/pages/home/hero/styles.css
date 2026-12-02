@@ -260,7 +260,7 @@
     transition: grid-template-rows 420ms cubic-bezier(.22, 1, .36, 1), opacity 260ms ease;
   }
   .site-header.is-menu-open nav a {
-    animation: hero-word-in 420ms cubic-bezier(.22, 1, .36, 1) both;
+    animation: reveal-word-in 420ms cubic-bezier(.22, 1, .36, 1) both;
     animation-delay: 50ms;
   }
   .site-header.is-menu-open nav a:nth-child(2) { animation-delay: 110ms; }
@@ -415,7 +415,7 @@
 
   .hero-copy .eyebrow,
   .hero-copy .lead {
-    animation: hero-text-in 680ms cubic-bezier(.22, 1, .36, 1) both;
+    animation: reveal-copy-in 680ms cubic-bezier(.22, 1, .36, 1) both;
   }
 
   .hero-copy .lead { animation-delay: 620ms; }
@@ -423,7 +423,7 @@
   .hero-actions .button:nth-child(2) { animation-delay: 840ms; }
   .hero-actions .button:focus { animation: none; }
 
-  .hero-word > span { animation: hero-word-in 680ms cubic-bezier(.22, 1, .36, 1) both; }
+  .hero-word > span { animation: reveal-word-in 680ms cubic-bezier(.22, 1, .36, 1) both; }
   .hero-dial { animation: hero-dial-in 1.35s cubic-bezier(.22, 1, .36, 1) both; }
   .hero-dial-ticks {
     /* Keep the base rotation running underneath the entrance. */
@@ -460,16 +460,6 @@
   from { opacity: 0; transform: translateY(12px); }
 }
 
-@keyframes hero-text-in {
-  from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
-  to { filter: blur(0); }
-}
-
-@keyframes hero-word-in {
-  from { opacity: 0; transform: translateY(.3em); filter: blur(8px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
-}
-
 @keyframes hero-dial-in {
   from { opacity: 0; transform: translate(10%, 12%) rotate(9deg); }
 }
@@ -498,7 +488,7 @@
   to { clip-path: inset(0); }
 }
 
-.brand-strip{width:100%;padding:100px 0 24px;border:0;background:#fff}
+.brand-strip{width:100%;padding:100px 0 24px;border:0;background:transparent}
 .brand-strip p{font-size:14px;line-height:20px;color:#444;margin:0 0 32px}
 
 

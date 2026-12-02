@@ -1,3 +1,4 @@
+import { RevealWords } from '../../../shared/RevealWords';
 import { useLayoutEffect, useRef } from 'react';
 import foundations from './assets/market-foundations.png';
 import risk from './assets/risk-planning.png';
@@ -9,28 +10,28 @@ import flower from '../../../shared/assets/flower-mark.svg';
 const modules = [
   {
     number: 'I',
-    title: <>Market <em>Foundations</em></>,
+    title: <><RevealWords text="Market" />{' '}<em><RevealWords text="Foundations" start={1} /></em></>,
     image: foundations,
     copy: 'This module focuses on understanding how markets move and form structure. You learn how price behaves, how trends develop, and why structure matters for making informed trading decisions.',
     tags: ['Market Structure', 'Price Behavior', 'Trend Dynamics'],
   },
   {
     number: 'II',
-    title: <><em>Risk &amp; Trade</em> Planning</>,
+    title: <><em><RevealWords text="Risk & Trade" /></em>{' '}<RevealWords text="Planning" start={3} /></>,
     image: risk,
     copy: 'Here we focus on risk management and trade preparation. You learn how to control risk, define position size, and plan trades before entering the market.',
     tags: ['Risk Control', 'Position Sizing', 'Trade Planning'],
   },
   {
     number: 'III',
-    title: <>Trading <em>Systems</em></>,
+    title: <><RevealWords text="Trading" />{' '}<em><RevealWords text="Systems" start={1} /></em></>,
     image: systems,
     copy: 'This module introduces structured trading systems built on logic, rules, and repeatability. You learn how to turn analysis into frameworks that can be applied consistently across different market conditions.',
     tags: ['System Logic', 'Rule-Based Models', 'Repeatability'],
   },
   {
     number: 'IV',
-    title: <em>Execution &amp; Discipline</em>,
+    title: <em><RevealWords text="Execution & Discipline" /></em>,
     image: execution,
     copy: 'The final module focuses on execution quality and discipline. You learn how to follow your rules, manage decisions under pressure, and improve consistency through structured review.',
     tags: ['Execution Process', 'Decision Discipline', 'Consistency'],
@@ -77,7 +78,7 @@ export function ProgramSection() {
 
   return (
     <section className="program-section section-grid" id="program">
-      <div className="section-title centered-title"><h2>Program <em className="heading-accent">Overview</em></h2><p>A structured curriculum designed to develop systematic trading skills step by step.</p></div>
+      <div className="section-title centered-title"><h2><RevealWords text="Program" />{' '}<em className="heading-accent"><RevealWords text="Overview" start={1} /></em></h2><p>A structured curriculum designed to develop systematic trading skills step by step.</p></div>
       <div className="module-grid" ref={gridRef}>
         {modules.map(module => <ModuleCard module={module} key={module.number} />)}
         <div className="module-marker-track" aria-hidden="true">

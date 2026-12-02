@@ -236,3 +236,31 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.045em}
 .site-page :is(.hero-copy, .learn-card-1, .learn-card-4, .next-step-banner) {
   --badge-inner-shadow: inset 0 0 6px #ffffff38;
 }
+
+.reveal-word { display: inline-block; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .text-reveal-pending:not(:has(.reveal-word)),
+  .text-reveal-pending .reveal-word { opacity: 0; }
+
+  .text-reveal-visible .reveal-word,
+  .registration-modal[open] .reveal-word {
+    animation: reveal-word-in 680ms cubic-bezier(.22, 1, .36, 1) var(--word-delay) both;
+  }
+
+  .text-reveal-visible:not(:has(.reveal-word)),
+  .registration-modal[open] p,
+  .faq-question[aria-expanded="true"] + .faq-answer p {
+    animation: reveal-copy-in 680ms cubic-bezier(.22, 1, .36, 1) 100ms both;
+  }
+}
+
+@keyframes reveal-word-in {
+  from { opacity: 0; transform: translateY(.3em); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes reveal-copy-in {
+  from { opacity: 0; transform: translateY(12px); filter: blur(4px); }
+  to { filter: blur(0); }
+}

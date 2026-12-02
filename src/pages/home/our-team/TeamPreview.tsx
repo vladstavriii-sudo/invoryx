@@ -1,3 +1,4 @@
+import { RevealWords } from '../../../shared/RevealWords';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { Button } from '../../../shared/ui';
@@ -51,6 +52,24 @@ const team = [
   },
 ];
 
+function TeamMetric({ metric, suffix }: { metric: string; suffix: string }) {
+  return (
+    <strong className="team-serif-metric">
+      <span className="team-metric-label">{metric}{suffix}</span>
+      <span className="team-metric-reels" aria-hidden="true">
+        {Array.from(metric, (digit, index) => (
+          <span className="team-metric-window" key={index}>
+            <span className="team-metric-reel" style={{ '--digit-delay': `${index * 55}ms` } as CSSProperties}>
+              {[4, 3, 2, 1, 0].map(offset => <span key={offset}>{(Number(digit) + 10 - offset) % 10}</span>)}
+            </span>
+          </span>
+        ))}
+      </span>
+      <span data-suffix={suffix} aria-hidden="true">{suffix}</span>
+    </strong>
+  );
+}
+
 export function TeamPreview() {
   const section = useRef<HTMLElement>(null);
   const overview = useRef<HTMLDivElement>(null);
@@ -90,68 +109,21 @@ export function TeamPreview() {
     const stage = overview.current;
     if (!stacked || !track || !stage) return;
 
-    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    let frame = 0;
-    let settleTimer = 0;
-    let lastFrameTime = 0;
-    let displayed = 0;
-    let target = 0;
-
-    function paint(progress: number) {
-      stage?.style.setProperty('--team-card-progress', String(progress));
-      setActive(Math.round(progress));
-    }
-
-    function animate(now: number) {
-      const elapsed = now - lastFrameTime;
-      lastFrameTime = now;
-      displayed += (target - displayed) * (1 - Math.exp(-elapsed / 48));
-      if (Math.abs(target - displayed) < .003) {
-        frame = 0;
-        displayed = target;
-        paint(displayed);
-        return;
-      }
-
-      paint(displayed);
-      frame = requestAnimationFrame(animate);
-    }
-
-    function moveTo(progress: number) {
-      target = progress;
-      if (motion.matches) {
-        cancelAnimationFrame(frame);
-        frame = 0;
-        displayed = target;
-        paint(displayed);
-      } else if (!frame && displayed !== target) {
-        lastFrameTime = performance.now();
-        frame = requestAnimationFrame(animate);
-      }
-    }
-
-    const readProgress = () => {
-      const travel = track.offsetHeight - stage.offsetHeight;
-      const progress = Math.max(0, -track.getBoundingClientRect().top / Math.max(1, travel));
-      const step = Math.min(team.length - 1, progress * (team.length - 1 + finalCardHold));
-      const index = Math.floor(step);
-      const transition = Math.max(0, (step - index - 0.42) / 0.58);
-      return index + transition;
+    const readStep = () => {
+      const travel = Math.max(1, track.offsetHeight - stage.offsetHeight);
+      const progress = Math.max(0, -track.getBoundingClientRect().top / travel);
+      return Math.min(team.length - 1, progress * (team.length - 1 + finalCardHold));
     };
 
-    let lastProgress = readProgress();
-    displayed = target = Math.round(lastProgress);
-    paint(displayed);
+    let lastIndex = Math.round(readStep());
+    setActive(lastIndex);
 
     const update = () => {
-      const progress = readProgress();
-      if (progress === lastProgress) return;
-      lastProgress = progress;
-      window.clearTimeout(settleTimer);
-      moveTo(progress);
-      if (!Number.isInteger(progress)) {
-        settleTimer = window.setTimeout(() => moveTo(Math.round(progress)), 140);
-      }
+      const step = readStep();
+      if (Math.abs(step - lastIndex) < .54) return;
+      const index = Math.round(step);
+      setActive(index);
+      lastIndex = index;
     };
 
     window.addEventListener('scroll', update, { passive: true });
@@ -159,8 +131,6 @@ export function TeamPreview() {
     return () => {
       window.removeEventListener('scroll', update);
       window.removeEventListener('resize', update);
-      window.clearTimeout(settleTimer);
-      cancelAnimationFrame(frame);
     };
   }, [stacked]);
 
@@ -171,7 +141,7 @@ export function TeamPreview() {
         <header className="team-heading">
           <div>
             <span className="team-label">Our Team</span>
-            <h2 id="team-title">Driven By <em className="heading-accent">Structure.</em></h2>
+            <h2 id="team-title"><RevealWords text="Driven By" />{' '}<em className="heading-accent"><RevealWords text="Structure." start={2} /></em></h2>
           </div>
           <p>We build trading education around discipline, logic, and structured decision-making.</p>
         </header>
@@ -180,7 +150,7 @@ export function TeamPreview() {
           {team.map((member, index) => (
             <article
               className="team-founder team-profile"
-              style={{ '--team-card-index': index } as CSSProperties}
+              data-stack-depth={stacked ? Math.max(-1, Math.min(3, active - index)) : undefined}
               aria-hidden={stacked && index !== active ? true : undefined}
               id={!stacked && index === 1 ? 'team-members' : undefined}
               key={member.name}
@@ -188,13 +158,13 @@ export function TeamPreview() {
               <img className="team-founder-photo" src={member.image} alt="" loading="lazy" />
               <div className="team-founder-copy">
                 <span>{member.role}</span>
-                <h3>{member.name}</h3>
+                <h3><RevealWords text={member.name} /></h3>
                 <p>{member.bio}</p>
                 <p>{member.detail}</p>
               </div>
               <div className="team-experience">
                 <div className="team-experience-dial" aria-hidden="true" />
-                <strong className="team-serif-metric">{member.metric}<span data-suffix={member.suffix}>{member.suffix}</span></strong>
+                <TeamMetric metric={member.metric} suffix={member.suffix} />
                 <p>{member.caption}</p>
               </div>
             </article>

@@ -1,3 +1,4 @@
+import { RevealWords } from '../../../shared/RevealWords';
 import { Logo, Button } from '../../../shared/ui';
 
 export function Footer() {
@@ -5,7 +6,7 @@ export function Footer() {
     <footer className="site-footer section-grid" id="contact">
       <div className="footer-cta">
         <p className="eyebrow footer-badge">Discipline Over Hype</p>
-        <h2>Systematic Traders<br />Are Built — <em className="heading-accent">Not Born.</em></h2>
+        <h2><RevealWords text="Systematic Traders" /><br /><RevealWords text="Are Built —" start={2} />{' '}<em className="heading-accent"><RevealWords text="Not Born." start={5} /></em></h2>
         <p>We don’t teach predictions. We teach structure, risk control, and decision-making frameworks that scale.</p>
         <Button arrow={false} href="#registration">Book An Intro Call</Button>
       </div>
