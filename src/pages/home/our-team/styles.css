@@ -1,7 +1,7 @@
 .team-section {
   --section-gap: clamp(56px, 6vw, 88px);
   --team-anchor-offset: calc(var(--hero-header-top) + var(--hero-header-height) + 16px);
-  width: min(1425px, calc(100% - 64px));
+  --section-max-width: var(--team-max-width);
   scroll-margin-top: var(--team-anchor-offset);
 }
 
@@ -9,7 +9,6 @@
   display: grid;
   align-content: center;
   gap: clamp(24px, 3vw, 42px);
-  width: min(100%, 1164px);
   min-height: 84svh;
   margin-inline: auto;
   padding-block: 36px;
@@ -245,7 +244,6 @@
 .team-experience p { max-width: 166px; margin-top: 8px; color: #666; font-size: 13px; line-height: 1.35; }
 
 @media (max-width: 800px) {
-  .team-section { width: calc(100% - 32px); }
   .team-heading,
   .team-overview-footer { align-items: start; flex-direction: column; }
   .team-founder { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

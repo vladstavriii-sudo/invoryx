@@ -560,3 +560,21 @@
 .site-page:has(.registration-modal[open]) > .header-backdrop {
   opacity: 0;
 }
+
+@media (min-width: 1920px) {
+  .site-page > .hero {
+    width: var(--section-width);
+    min-height: clamp(540px, calc(100svh - 160px), 900px);
+    margin-inline: auto;
+    border-radius: 0 0 24px 24px;
+  }
+
+  .hero-dial { bottom: calc(-.74 * var(--content-max-width)); }
+
+  .brand-strip {
+    width: var(--section-width);
+    padding-block-start: 36px;
+  }
+
+  .brand-strip p { margin-block-end: 24px; }
+}

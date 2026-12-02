@@ -1,5 +1,4 @@
 .site-page .program-section {
-  width: min(1425px, calc(100% - 64px));
   padding: clamp(60px, 5vw, 100px) 0;
   container-type: inline-size;
 }
@@ -69,6 +68,7 @@
 
 .module-visual img { display: block; width: 91%; height: auto; }
 .module-card:nth-child(odd) .module-visual img {
+  width: 85%;
   border-radius: 1cqw;
   transform: rotate(2deg);
 }

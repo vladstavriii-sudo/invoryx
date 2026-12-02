@@ -1,9 +1,9 @@
-.site-page > .registration + .site-page > .site-footer {
-  width: 100%;
+.site-page > .registration + .site-footer {
   margin-block-start: 0;
 }
 
 .site-footer {
+  --section-max-width: var(--registration-max-width);
   position: relative;
   isolation: isolate;
   padding: clamp(46px, 4vw, 64px) 0 28px;
@@ -14,11 +14,14 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inset: -118px 0 0;
-  border-radius: 30px 30px 0 0;
+  inset-block: -110px 0;
+  inset-inline-start: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
   background:
     var(--vertical-texture),
-    linear-gradient(132deg, transparent 37%, #ffad881c 61%, #ff8a57 100%);
+    linear-gradient(132deg, transparent 37%, #ffad8826 61%, #ff8a57 100%);
+  mask-image: linear-gradient(to bottom, transparent, rgb(0 0 0 / 25%) 80px, #000 220px);
   pointer-events: none;
 }
 
@@ -60,7 +63,6 @@
 }
 
 .footer-bottom {
-  width: min(1050px, calc(100% - 48px));
   margin: clamp(52px, 4.6vw, 76px) auto 0;
 }
 

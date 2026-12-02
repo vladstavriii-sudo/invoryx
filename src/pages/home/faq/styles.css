@@ -2,6 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   align-items: start;
+  padding-inline: var(--panel-inset);
   column-gap: clamp(32px, 5vw, 84px);
   row-gap: clamp(24px, 3.5vw, 56px);
   scroll-margin-top: calc(var(--hero-header-top) + var(--hero-header-height) + 24px);
@@ -64,7 +65,7 @@
   width: 100%;
   min-height: clamp(56px, 5.2vw, 80px);
   gap: 16px;
-  padding: 12px clamp(20px, 2.15vw, 32px);
+  padding: 12px var(--panel-inset);
   border-radius: inherit;
   color: #080808;
   cursor: pointer;
@@ -135,7 +136,7 @@
 }
 
 .faq-answer-inner p {
-  margin: 0 clamp(20px, 2.15vw, 32px) 18px;
+  margin: 0 var(--panel-inset) 18px;
   color: #444;
   font-size: clamp(13px, 1.22vw, 17px);
   line-height: 1.4;
@@ -145,6 +146,6 @@
 .faq-list .faq-contact {
   justify-content: space-between;
   height: clamp(50px, 4.8vw, 72px);
-  padding-inline: clamp(20px, 2.15vw, 32px);
+  padding-inline: var(--panel-inset);
   font-size: clamp(15px, 1.45vw, 21px);
 }

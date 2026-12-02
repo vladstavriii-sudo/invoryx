@@ -11,7 +11,7 @@
   position: relative;
   isolation: isolate;
   min-height: 274px;
-  padding: 32px;
+  padding: 32px var(--panel-inset);
   border-radius: 30px;
   color: #fff;
 }

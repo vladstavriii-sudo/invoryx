@@ -1,5 +1,4 @@
 .site-page .learn-section {
-  width: min(1425px, calc(100% - 64px));
   padding: clamp(52px, 5vw, 88px) 0;
   container-type: inline-size;
 }
@@ -38,7 +37,7 @@
   position: relative;
   min-height: 25.5cqw;
   overflow: hidden;
-  padding: 2cqw;
+  padding: var(--panel-inset);
   border-radius: 2cqw;
   color: #080808;
 }
