@@ -1,0 +1,166 @@
+.site-page .learn-section {
+  width: min(1425px, calc(100% - 64px));
+  padding: clamp(52px, 5vw, 88px) 0;
+  container-type: inline-size;
+}
+
+.learn-section .section-title {
+  max-width: none;
+  margin-bottom: 4.2cqw;
+}
+
+.learn-section .section-title h2 {
+  color: #080808;
+  font-size: clamp(40px, 4.1cqw, 66px);
+  letter-spacing: -.025em;
+}
+
+.learn-section .section-title > p:last-child {
+  max-width: none;
+  margin-top: 21px;
+  color: #444;
+  font-size: clamp(15px, 1.32cqw, 22px);
+}
+
+.learn-grid {
+  --learn-accent-stops:
+    #ff8a57 0%,
+    rgb(255 146 98 / 93%) 12%,
+    rgb(255 154 110 / 86%) 38%,
+    rgb(255 164 125 / 77%) 52%,
+    rgb(255 250 248 / 0%) 100%;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.3cqw;
+}
+
+.learn-card {
+  position: relative;
+  min-height: 25.5cqw;
+  overflow: hidden;
+  padding: 2cqw;
+  border-radius: 2cqw;
+  color: #080808;
+}
+
+.learn-card-1 { grid-column: span 8; background: var(--vertical-texture), linear-gradient(131deg, var(--learn-accent-stops)); }
+.learn-card-2 { grid-column: span 4; }
+.learn-card-3 { grid-column: span 5; }
+
+.learn-card-2,
+.learn-card-3 {
+  --white-card-radius: 30px;
+  border: 0;
+  border-radius: var(--white-card-radius);
+  background: #fff;
+}
+
+.learn-card-outline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  fill: none;
+  stroke: #ff511a;
+  stroke-width: 1px;
+  stroke-dasharray: 6 6;
+}
+
+.learn-card-outline rect {
+  width: calc(100% - 1px);
+  height: calc(100% - 1px);
+  rx: calc(var(--white-card-radius) - .5px);
+}
+.learn-card-4 { grid-column: span 7; background: var(--vertical-texture), linear-gradient(49deg, var(--learn-accent-stops)); }
+
+.learn-card-1,
+.learn-card-4 { color: #fff; border-radius: 30px; }
+
+.learn-card .card-label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #ff9a7e;
+  border-radius: 99px;
+  padding: .62cqw 1.1cqw;
+  font-size: clamp(12px, 1.05cqw, 17px);
+}
+
+.learn-card .card-label img { width: 1.15cqw; min-width: 13px; }
+.learn-card-1 .card-label,
+.learn-card-4 .card-label { border-color: #ffffffa0; }
+.learn-card-1 .card-label img,
+.learn-card-4 .card-label img { filter: brightness(0) invert(1); }
+
+.learn-card-copy { position: relative; z-index: 1; margin-top: 1.15cqw; }
+.learn-card h3 { margin: 0 0 .45cqw; font-size: clamp(22px, 2.08cqw, 34px); font-weight: 500; }
+.learn-card h3 em { font: italic 500 1em var(--serif); }
+.learn-card p { margin: 0; max-width: 29cqw; font-size: clamp(13px, 1.18cqw, 20px); line-height: 1.36; }
+.learn-card-4 p { max-width: 26cqw; }
+.learn-card .button {
+  margin-top: 1.3cqw;
+  padding-inline: 22px;
+  font-size: clamp(12px, 1.06cqw, 17px);
+}
+
+.learn-artwork {
+  position: absolute;
+  right: 1%;
+  bottom: 1%;
+  width: 63%;
+  height: 64%;
+  object-fit: contain;
+  object-position: right bottom;
+  pointer-events: none;
+}
+
+img.learn-artwork {
+  filter: drop-shadow(0 4px 6px rgb(52 40 35 / 16%));
+}
+
+.learn-card-2 .learn-artwork { right: 12%; width: 76%; height: 51%; }
+.learn-card-3 .learn-artwork { width: 67%; height: 65%; }
+.learn-card-4 .learn-artwork {
+  width: 76%;
+  height: 88%;
+}
+
+.learn-artwork-motion {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2px;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 3px #ff7749);
+}
+
+.learn-artwork-motion path {
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 8 100;
+  opacity: 0;
+  animation: learn-artwork-pulse 4.8s linear infinite paused;
+}
+
+.learn-card-in-view .learn-artwork-motion path {
+  animation-play-state: running;
+}
+
+.learn-artwork-motion-structure path:nth-child(2),
+.learn-artwork-motion-framework path:nth-child(even) {
+  animation-delay: .4s;
+}
+
+.learn-artwork-motion-execution path { stroke-dasharray: 20 100; }
+.learn-artwork-motion-execution path:nth-child(2) { animation-delay: .65s; }
+.learn-artwork-motion-execution path:nth-child(3) { animation-delay: 1.3s; }
+.learn-artwork-motion-execution path:nth-child(4) { animation-delay: 1.95s; }
+
+@keyframes learn-artwork-pulse {
+  0% { opacity: 0; stroke-dashoffset: 8; }
+  8%, 44% { opacity: .9; }
+  54%, 100% { opacity: 0; stroke-dashoffset: -100; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .learn-artwork-motion { display: none; }
+}

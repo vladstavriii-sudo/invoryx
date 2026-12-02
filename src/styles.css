@@ -1,0 +1,238 @@
+@import './pages/home/hero/styles.css';
+@import './pages/home/what-you-will-learn/styles.css';
+@import './pages/home/program-overview/styles.css';
+@import './pages/home/how-it-works/styles.css';
+@import './pages/home/our-team/styles.css';
+@import './pages/home/next-step/styles.css';
+@import './pages/home/student-feedback/styles.css';
+@import './pages/home/faq/styles.css';
+@import './pages/home/registration/styles.css';
+@import './pages/home/footer/styles.css';
+
+:root{font-family:'DM Sans',Arial,sans-serif;color:#171916;background:#faf9f6;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--ink:#171916;--muted:#777872;--orange:#ff7049;--orange-soft:#fff0e9;--line:#deded8;--serif:'Playfair Display',Georgia,serif}
+*{box-sizing:border-box}
+body{min-width:1024px;margin:0;background:#faf9f6}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.site-page{position:relative;isolation:isolate;width:100%;margin:0 auto;overflow:clip;background:#faf9f6}
+.page-rails{position:absolute;z-index:-1;top:0;bottom:0;left:50%;width:min(1200px,calc(100% - 120px));transform:translateX(-50%);pointer-events:none;background-image:repeating-linear-gradient(to bottom,#d0d0d0 0 8px,transparent 8px 16px),repeating-linear-gradient(to bottom,#d0d0d0 0 8px,transparent 8px 16px),repeating-linear-gradient(to bottom,#d0d0d0 0 8px,transparent 8px 16px);background-size:1px 100%;background-position:25% 0,50% 0,75% 0;background-repeat:no-repeat}
+.site-page > :where(:not(.page-rails)){position:relative;z-index:1}
+
+.site-page {
+  --section-gap: 150px;
+  --content-max-width: 1440px;
+  --vertical-texture: repeating-linear-gradient(90deg, #fff4 0 1px, transparent 1px 7px);
+}
+
+.site-page > section + :is(section, footer):not(.brand-strip) {
+  margin-block-start: var(--section-gap);
+}
+
+.site-page > .next-step {
+  margin-block-end: 0;
+}
+
+.site-page > :is(.learn-section, .program-section, .how-section, .feedback-section, .faq-section) {
+  padding-block: 0;
+}
+
+.site-page > .brand-strip {
+  padding-block-end: 0;
+}
+
+.logo{display:inline-flex;align-items:center;gap:10px;font-size:19px;font-weight:700;letter-spacing:-.06em}
+.logo-symbol{position:relative;width:24px;height:24px;display:inline-block}
+.logo-symbol:before,.logo-symbol:after{content:"";position:absolute;left:11px;width:2px;background:var(--ink);transform-origin:bottom}
+.logo-symbol:before{top:1px;height:22px;transform:rotate(0deg)}
+.logo-symbol:after{top:5px;height:17px;transform:rotate(42deg);background:var(--orange)}
+.logo-symbol i:first-child{position:absolute;left:3px;bottom:2px;width:2px;height:14px;background:var(--ink);transform:rotate(-42deg)}
+.logo-symbol i:nth-child(2){position:absolute;left:6px;bottom:2px;width:12px;height:2px;background:var(--ink)}
+.logo-symbol i:nth-child(3){position:absolute;right:1px;top:1px;width:4px;height:4px;background:var(--orange);border-radius:50%}
+.button {
+  position: relative;
+  display: inline-flex;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 0 22px;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+
+}
+.button.button-with-arrow {
+  gap: 16px;
+  padding-block: 12px;
+  padding-inline: 20px 14px;
+}
+
+.button-with-arrow .arrow {
+  width: 16px;
+  height: 16px;
+}
+
+:is(.button, .header-menu-toggle):hover,
+:is(.button, .header-menu-toggle):focus-visible { border-radius: 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(.button, .header-menu-toggle) { transition: border-radius 320ms cubic-bezier(.25, .75, .3, 1); }
+}
+.button-dark { background: #090909; color: #fff; box-shadow: inset 0 0 6px #ffffff70, 0 2px 4px #0002; }
+.button-light { background: #fff; color: #080808; border-color: #ff977c; box-shadow: inset 0 0 5px #ff70492b, 0 2px 4px #00000014; }
+.button-accent,
+.button-orange { background: #ff511a; color: #fff; border-color: #ff845c; box-shadow: inset 0 0 7px #ffffff40, 0 2px 4px #0002; }
+:is(.button, .header-menu-toggle, .faq-toggle)::after {
+  --dot-color: var(--button-corner-color, #ff7049);
+  --dot: radial-gradient(circle closest-side, var(--dot-color) 85%, transparent 100%);
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  background: var(--dot) top left, var(--dot) top right,
+    var(--dot) bottom left, var(--dot) bottom right;
+  background-size: 2px 2px;
+  background-repeat: no-repeat;
+}
+.hero-actions,
+.learn-card-1,
+.learn-card-4 { --button-corner-color: #fff; }
+.arrow{display:block;flex:none}
+.eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 21px;color:#747670;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.eyebrow-mark{color:var(--orange);font-size:15px}
+h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.045em}
+.logo-symbol-img{display:block;width:26px;height:26px;object-fit:contain}
+.section-grid{width:min(var(--content-max-width),calc(100% - 120px));margin:0 auto}
+.section-title{text-align:center;max-width:760px;margin:0 auto 52px}
+.section-title .eyebrow{justify-content:center}
+.section-title h2,.section-heading h2,.next-step h2,.footer-cta h2{margin:0;font-size:48px;font-weight:500;letter-spacing:-.055em;line-height:1.07}
+.section-title>p:last-child{max-width:600px;margin:17px auto 0;color:#777872;font-size:14px;line-height:1.55}
+.centered-title{margin-bottom:58px}
+@media (max-width:1200px){.section-grid{width:calc(100% - 64px)}}
+
+
+
+
+/* Desktop hero */
+.site-page{background:#fff;--viewport-blur-height:clamp(42px, 4vw, 105px)}
+.page-rails{width:100%}
+
+.site-page > .viewport-blur {
+  position: fixed;
+  inset-inline: 0;
+  z-index: 10;
+  height: var(--viewport-blur-height);
+  pointer-events: none;
+  background-color: rgb(255 255 255 / 1%);
+  backdrop-filter: blur(7px);
+  opacity: 0;
+  transition: opacity .2s ease;
+}
+
+.site-page > .viewport-blur-bottom {
+  bottom: 0;
+  mask-image: linear-gradient(to top, #000 12%, #000b 50%, transparent);
+}
+
+.site-page > .viewport-blur-top {
+  top: 0;
+  mask-image: linear-gradient(to bottom, #000 12%, #000b 50%, transparent);
+}
+
+.site-page > .viewport-blur.is-visible { opacity: 1; }
+
+.site-page .heading-accent {
+  position: relative;
+  display: inline-block;
+}
+
+.site-page .heading-accent::after {
+  content: "";
+  position: absolute;
+  inset-inline: -3%;
+  bottom: -.18em;
+  height: .22em;
+  background: var(--accent-stroke, #ff511a);
+  mask: url("./shared/assets/underline.svg") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .site-page .accent-pending::after { clip-path: inset(0 100% 0 0); }
+  .site-page .accent-revealed::after { animation: reveal-accent .65s ease-out both; }
+
+  @keyframes reveal-accent {
+    from { clip-path: inset(0 100% 0 0); }
+    to { clip-path: inset(0); }
+  }
+}
+
+.eyebrow,
+.card-label,
+.module-number,
+.review-badge {
+  width: fit-content;
+  max-width: 100%;
+  background-color: rgb(255 255 255 / 12%);
+  backdrop-filter: blur(12px);
+}
+
+.section-title .eyebrow,
+.footer-cta .eyebrow { margin-inline: auto; }
+
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .site-page :is(.learn-card, .module-body, .module-visual, .process-step, .faq-item) {
+      animation:
+        card-scroll-enter 1ms cubic-bezier(.35, 0, .35, 1) backwards,
+        card-scroll-exit 1ms ease-in forwards;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 90%, exit 35% exit 100%;
+    }
+
+    .module-card {
+      view-timeline-name: --module-reveal;
+    }
+
+    .site-page :is(.module-body, .module-visual) {
+      animation-timeline: --module-reveal, --module-reveal;
+    }
+
+    .site-page :is(.learn-card-1, .learn-card-3) {
+      animation-range: entry 0% entry 45%, exit 35% exit 100%;
+    }
+
+    .site-page :is(.learn-card-2, .learn-card-4) {
+      animation-range: entry 45% entry 90%, exit 35% exit 100%;
+    }
+
+    .site-page :is(.learn-card, .module-body, .module-visual, .process-step, .faq-item):focus-within {
+      animation: none;
+    }
+
+    @keyframes card-scroll-enter {
+      from { opacity: 0; translate: 0 56px; filter: blur(8px); }
+      to { opacity: 1; translate: 0 0; filter: blur(0); }
+    }
+
+    @keyframes card-scroll-exit {
+      from { opacity: 1; translate: 0 0; filter: blur(0); }
+      to { opacity: 0; translate: 0 -24px; filter: blur(5px); }
+    }
+  }
+}
+
+/* A soft inset edge on the pill badges. */
+.site-page {
+  --badge-inner-shadow: inset 0 0 6px #ff511a1f;
+}
+
+.site-page :is(.card-label, .module-number, .team-label, .next-step-label, .feedback-label, .faq-label, .form-badge, .footer-badge),
+.site-page .hero-copy .eyebrow {
+  box-shadow: var(--badge-inner-shadow);
+}
+
+.site-page :is(.hero-copy, .learn-card-1, .learn-card-4, .next-step-banner) {
+  --badge-inner-shadow: inset 0 0 6px #ffffff38;
+}

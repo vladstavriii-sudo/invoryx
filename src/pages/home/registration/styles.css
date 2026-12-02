@@ -1,0 +1,314 @@
+.site-page > .registration {
+  z-index: 2;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
+  gap: clamp(24px, 4vw, 64px);
+  width: min(1050px, calc(100% - 64px));
+  padding: clamp(22px, 2.4vw, 32px);
+  border: 1px dashed #ff754f;
+  border-radius: 22px;
+  background: #fff;
+  scroll-margin-top: calc(var(--hero-header-top) + var(--hero-header-height) + 24px);
+}
+
+.registration-copy {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 32px;
+  border-radius: 20px;
+  background:
+    linear-gradient(180deg, #fff 22%, transparent 76%),
+    var(--vertical-texture),
+    radial-gradient(ellipse at 2% 92%, #ff8a57, transparent 70%);
+}
+
+.registration-copy p {
+  margin: 0;
+  color: #080808;
+  font: italic 500 clamp(24px, 2.4vw, 34px)/1.2 var(--serif);
+}
+
+.registration-orbit {
+  --orbit-rim: 42px;
+  position: absolute;
+  z-index: -1;
+  width: 150%;
+  aspect-ratio: 1;
+  right: -76%;
+  bottom: -64%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle closest-side, #d94e2414 66%, #bd44221d 67%, transparent 68%),
+    linear-gradient(145deg, #ff6537, #ff9a76);
+  box-shadow: inset 0 0 0 var(--orbit-rim) #fff3ec, 0 -4px 16px #ff8a5726;
+}
+
+.registration-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: inherit;
+  background: repeating-conic-gradient(#b69e982e 0deg .25deg, transparent .25deg 3deg);
+  mask-image: radial-gradient(circle closest-side, transparent 90%, #000 90%);
+}
+
+.registration-orbit::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--orbit-rim) + 12px);
+  border-radius: inherit;
+  background: repeating-conic-gradient(#ffffffad 0deg .3deg, transparent .3deg 3deg);
+  mask-image: radial-gradient(circle closest-side, transparent 89%, #000 89%);
+}
+
+.registration-form { min-width: 0; }
+
+.form-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding-inline: 18px;
+  border: 1px solid #ffb39e;
+  border-radius: 999px;
+  color: #080808;
+  font-size: 15px;
+}
+
+.registration-form h2 {
+  margin: 16px 0 6px;
+  color: #080808;
+  font-size: clamp(28px, 2.6vw, 36px);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.registration-intro {
+  margin: 0 0 30px;
+  color: #444;
+  font-size: 17px;
+}
+
+.registration-fields { display: grid; gap: 12px; }
+
+.registration-field {
+  --field-bg: #f9f9f9;
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 45px;
+  border: 1px dashed #ff754f;
+  border-radius: 7px;
+  background: var(--field-bg);
+}
+
+.registration-field:has(:where(input:not(:placeholder-shown))) { border: 1px solid #747474; }
+.registration-field:focus-within { border: 1px solid #ff511a; }
+
+.registration-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 43px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: inherit;
+  outline: 0;
+  background: transparent;
+  color: #080808;
+  caret-color: #ff511a;
+}
+
+.registration-field > input + span {
+  position: absolute;
+  left: 10px;
+  color: #444;
+  pointer-events: none;
+  transition: transform 160ms ease, font-size 160ms ease;
+}
+
+.registration-field > input:is(:focus, :not(:placeholder-shown)) + span {
+  top: 0;
+  transform: translateY(-50%);
+  background: linear-gradient(#fff 50%, var(--field-bg) 50%);
+  font-size: 12px;
+}
+
+.phone-field { padding-left: 9px; }
+.registration-code { margin-left: 9px; color: #444; }
+
+.registration-country { position: relative; display: flex; align-items: center; gap: 8px; }
+.registration-country > span { font-size: 23px; line-height: 1; }
+.registration-country::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border: solid #444;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+  pointer-events: none;
+}
+.registration-country select { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.registration-country:focus-within { outline: 1px solid #ff511a; outline-offset: 3px; }
+
+.terms-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 22px 0;
+  color: #444;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.terms-check input { flex: none; width: 17px; height: 17px; margin: 0; accent-color: #ff511a; }
+.terms-check a { text-decoration: underline; text-underline-offset: 2px; }
+.registration-form .button { width: 100%; }
+
+@media (max-width: 760px) {
+  .site-page > .registration { grid-template-columns: 1fr; }
+  .registration-copy { min-height: 240px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .registration-field > input + span { transition: none; }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .registration-copy[data-orbit-active] .registration-orbit::before {
+    --registration-orbit-start: -36deg;
+    --registration-orbit-turn: -1turn;
+    animation:
+      registration-orbit-entry 1.8s cubic-bezier(.12, .72, .24, 1) both,
+      registration-orbit-drift 120s linear infinite;
+  }
+
+  .registration-copy[data-orbit-active] .registration-orbit::after {
+    --registration-orbit-start: 45deg;
+    --registration-orbit-turn: 1turn;
+    animation:
+      registration-orbit-entry 1.8s cubic-bezier(.12, .72, .24, 1) both,
+      registration-orbit-drift 100s linear infinite;
+  }
+}
+
+@keyframes registration-orbit-entry {
+  from { transform: rotate(var(--registration-orbit-start)); }
+  to { transform: rotate(0deg); }
+}
+
+@keyframes registration-orbit-drift {
+  from { rotate: 0turn; }
+  to { rotate: var(--registration-orbit-turn); }
+}
+
+.site-page > .registration-modal {
+  position: fixed;
+  inset: 0;
+  width: min(81.25vw, var(--content-max-width));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: clip;
+  border: 1px dashed #ff754f;
+  border-radius: 20px;
+  background: #fff;
+  color: #080808;
+}
+
+.registration-modal::backdrop {
+  background: #ffffff60;
+  backdrop-filter: blur(7px);
+}
+
+.registration-modal-panel {
+  position: relative;
+  display: grid;
+  min-height: min(72svh, 740px);
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 72px);
+  padding: clamp(20px, 2vw, 32px);
+}
+
+.registration-modal .registration-copy {
+  padding: clamp(24px, 2vw, 38px);
+}
+
+.registration-modal .registration-orbit {
+  --orbit-rim: clamp(42px, 3.8vw, 56px);
+  bottom: -72%;
+}
+
+.registration-modal .registration-copy p {
+  font-size: clamp(34px, 3.5vw, 60px);
+}
+
+.registration-modal .registration-form {
+  align-self: center;
+  width: min(100%, 470px);
+  margin-inline: auto;
+  padding-block: clamp(8px, 2.5svh, 24px);
+}
+
+.registration-modal-mark {
+  display: block;
+  width: clamp(42px, 11svh, 104px);
+  height: auto;
+  margin: 0 auto clamp(16px, 4.5svh, 52px);
+}
+
+.registration-modal .registration-form h2,
+.registration-modal .registration-intro { text-align: center; }
+
+.registration-modal .terms-check { justify-content: center; }
+
+.registration-modal .registration-modal-close {
+  position: absolute;
+  z-index: 1;
+  top: clamp(16px, 2vw, 30px);
+  right: clamp(16px, 2vw, 30px);
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+@media (max-width: 760px) {
+  .site-page > .registration-modal { width: calc(100vw - 32px); }
+  .registration-modal-panel { grid-template-columns: 1fr; }
+  .registration-modal .registration-copy { display: none; }
+}
+
+@media (max-height: 650px) {
+  .registration-modal-panel { padding: 18px; }
+  .registration-modal .registration-fields { gap: 8px; }
+  .registration-modal .registration-field { min-height: 36px; }
+  .registration-modal .registration-field input { min-height: 34px; }
+  .registration-modal .registration-intro { margin-bottom: 16px; }
+  .registration-modal .terms-check { margin-block: 12px; }
+}
+
+@media (max-height: 480px) {
+  .registration-modal .registration-modal-mark { display: none; }
+  .registration-modal .registration-form { padding-block: 0; }
+}
+
+.registration-modal { transform-origin: center; }
+.registration-modal[data-closing] { pointer-events: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .registration-modal[open]::backdrop { animation: registration-backdrop-in 360ms ease-out both; }
+  .registration-modal[data-closing]::backdrop { animation: registration-backdrop-out 320ms ease-in both; }
+
+  @keyframes registration-backdrop-out {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+
+  @keyframes registration-backdrop-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}

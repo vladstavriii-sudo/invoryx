@@ -1,0 +1,89 @@
+import { useLayoutEffect, useRef } from 'react';
+import foundations from './assets/market-foundations.png';
+import risk from './assets/risk-planning.png';
+import systems from './assets/trading-systems.png';
+import execution from './assets/execution.png';
+import marker from './assets/scroll-marker.svg';
+import flower from '../../../shared/assets/flower-mark.svg';
+
+const modules = [
+  {
+    number: 'I',
+    title: <>Market <em>Foundations</em></>,
+    image: foundations,
+    copy: 'This module focuses on understanding how markets move and form structure. You learn how price behaves, how trends develop, and why structure matters for making informed trading decisions.',
+    tags: ['Market Structure', 'Price Behavior', 'Trend Dynamics'],
+  },
+  {
+    number: 'II',
+    title: <><em>Risk &amp; Trade</em> Planning</>,
+    image: risk,
+    copy: 'Here we focus on risk management and trade preparation. You learn how to control risk, define position size, and plan trades before entering the market.',
+    tags: ['Risk Control', 'Position Sizing', 'Trade Planning'],
+  },
+  {
+    number: 'III',
+    title: <>Trading <em>Systems</em></>,
+    image: systems,
+    copy: 'This module introduces structured trading systems built on logic, rules, and repeatability. You learn how to turn analysis into frameworks that can be applied consistently across different market conditions.',
+    tags: ['System Logic', 'Rule-Based Models', 'Repeatability'],
+  },
+  {
+    number: 'IV',
+    title: <em>Execution &amp; Discipline</em>,
+    image: execution,
+    copy: 'The final module focuses on execution quality and discipline. You learn how to follow your rules, manage decisions under pressure, and improve consistency through structured review.',
+    tags: ['Execution Process', 'Decision Discipline', 'Consistency'],
+  },
+];
+
+function ModuleCard({ module }: { module: (typeof modules)[number] }) {
+  return (
+    <article className="module-card">
+      <div className="module-body">
+        <span className="module-number"><span>{module.number}</span> Module</span>
+        <h3>{module.title}</h3>
+        <p>{module.copy}</p>
+        <ul className="module-tags">
+          {module.tags.map(tag => <li key={tag}><img src={flower} alt="" /><span>{tag}</span></li>)}
+        </ul>
+      </div>
+      <div className="module-visual"><img src={module.image} alt="" loading="lazy" /></div>
+    </article>
+  );
+}
+
+export function ProgramSection() {
+  const gridRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const grid = gridRef.current;
+    const cards = grid?.querySelectorAll('.module-card');
+    const first = cards?.[0];
+    const last = cards?.[cards.length - 1];
+    if (!grid || !first || !last) return;
+
+    const updateTrack = () => {
+      grid.style.setProperty('--marker-start', `${first.getBoundingClientRect().height / 2}px`);
+      grid.style.setProperty('--marker-end', `${last.getBoundingClientRect().height / 2}px`);
+    };
+
+    updateTrack();
+    const observer = new ResizeObserver(updateTrack);
+    observer.observe(first);
+    observer.observe(last);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section className="program-section section-grid" id="program">
+      <div className="section-title centered-title"><h2>Program <em className="heading-accent">Overview</em></h2><p>A structured curriculum designed to develop systematic trading skills step by step.</p></div>
+      <div className="module-grid" ref={gridRef}>
+        {modules.map(module => <ModuleCard module={module} key={module.number} />)}
+        <div className="module-marker-track" aria-hidden="true">
+          <img className="module-marker" src={marker} alt="" />
+        </div>
+      </div>
+    </section>
+  );
+}
