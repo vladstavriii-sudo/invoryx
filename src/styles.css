@@ -272,9 +272,15 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.045em}
   to { filter: blur(0); }
 }
 
-@media (min-width: 1920px) {
+@media (min-width: 1440px) {
   .page-rails {
     width: var(--section-width);
     background-position: left top, center top, right top;
+  }
+}
+
+@media (1440px <= width < 1920px) {
+  .page-rails {
+    background-position: left var(--panel-inset) top, center top, right var(--panel-inset) top;
   }
 }

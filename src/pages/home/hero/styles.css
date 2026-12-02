@@ -308,15 +308,15 @@
 @media (prefers-reduced-motion: no-preference) {
   .hero.is-exiting .hero-copy {
     transform: translate(
-      calc(32px * var(--hero-exit)),
+      calc(var(--hero-exit-inset, 32px) * var(--hero-exit)),
       calc(-12px * var(--hero-exit))
     );
   }
 
   .site-page > .hero.is-exiting {
     clip-path: inset(
-      0 calc(32px * var(--hero-exit))
-      calc(12px * var(--hero-exit))
+      0 calc(var(--hero-exit-inset, 32px) * var(--hero-exit))
+      calc(12px * var(--hero-exit)) calc(var(--hero-exit-start-inset, 0px) * var(--hero-exit))
       round 0 0 calc(24px * var(--hero-exit)) calc(24px * var(--hero-exit))
     );
   }
@@ -559,6 +559,16 @@
 
 .site-page:has(.registration-modal[open]) > .header-backdrop {
   opacity: 0;
+}
+
+@media (1440px <= width < 1920px) {
+  .site-page > .hero {
+    --hero-exit-inset: var(--section-gutter);
+    --hero-exit-start-inset: var(--hero-exit-inset);
+    width: min(100%, calc(var(--content-max-width) + 2 * var(--section-gutter)));
+    max-width: none;
+    margin-inline: auto;
+  }
 }
 
 @media (min-width: 1920px) {

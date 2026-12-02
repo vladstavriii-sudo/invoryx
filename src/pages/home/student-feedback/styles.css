@@ -57,8 +57,7 @@
   gap: clamp(14px, 1.3vw, 20px);
   width: calc(50% + 50vw);
   overflow-x: auto;
-  padding: 4px max(16px, calc(50vw - 50%)) 8px var(--panel-inset);
-  scroll-padding-inline-start: var(--panel-inset);
+  padding: 4px max(16px, calc(50vw - 50%)) 8px 0;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
@@ -161,8 +160,8 @@
 
   .feedback-track {
     width: 100%;
-    padding-inline: calc(var(--feedback-gutter) + var(--panel-inset));
-    scroll-padding-inline: calc(var(--feedback-gutter) + var(--panel-inset));
+    padding-inline: var(--feedback-gutter);
+    scroll-padding-inline: var(--feedback-gutter);
     mask-image: linear-gradient(
       to right,
       transparent,
@@ -170,6 +169,14 @@
       #000 calc(100% - var(--feedback-edge-fade)),
       transparent
     );
+  }
+}
+
+@media (1440px <= width < 1920px) {
+  .feedback-track {
+    --feedback-start-inset: calc(var(--feedback-gutter, 0px) + var(--panel-inset));
+    padding-inline-start: var(--feedback-start-inset);
+    scroll-padding-inline-start: var(--feedback-start-inset);
   }
 }
 
@@ -181,4 +188,8 @@
   }
 
   .feedback-header { width: 100%; }
+
+  .feedback-track {
+    mask-image: linear-gradient(to right, #000 calc(100% - var(--feedback-edge-fade)), transparent);
+  }
 }

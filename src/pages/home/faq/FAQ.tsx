@@ -22,8 +22,7 @@ export function FAQ() {
         <span className="faq-label">FAQ</span>
         <h2 id="faq-title"><RevealWords text="Common" />{' '}<em className="heading-accent"><RevealWords text="Questions" start={1} /></em></h2>
       </header>
-      <h3 className="faq-subheading" id="faq-program-title"><RevealWords text="Before You Get Started" /></h3>
-      <div className="faq-list" role="group" aria-labelledby="faq-program-title">
+      <div className="faq-list" role="group" aria-labelledby="faq-title">
         {questions.map(([question, answer], index) => {
           const open = activeQuestion === index;
           const answerId = `faq-answer-${index}`;
