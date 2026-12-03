@@ -330,12 +330,12 @@
 
 .hero-sound-toggle { display: none; }
 
-@media (min-width: 801px) and (hover: hover) and (pointer: fine) {
-  .hero-sound-toggle {
-    position: absolute;
-    z-index: 4;
-    right: calc(32px + var(--hero-exit-inset, 32px) * var(--hero-exit, 0));
-    bottom: calc(32px + var(--hero-exit-bottom-inset, 12px) * var(--hero-exit, 0));
+@media (min-width: 801px) {
+  .site-page > .hero-sound-toggle {
+    position: fixed;
+    z-index: 11;
+    inset-inline-end: 32px;
+    inset-block-end: 32px;
     display: grid;
     place-items: center;
     width: 32px;
@@ -352,7 +352,7 @@
   .hero-sound-toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
 }
 
-@media (min-width: 801px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 801px) and (prefers-reduced-motion: no-preference) {
   .hero-sound-toggle[aria-pressed="false"]::before {
     content: "";
     position: absolute;

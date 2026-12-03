@@ -302,7 +302,74 @@ function HeroWord({ children, order }: { children: string; order: number }) {
   );
 }
 
-export function Hero() {
+const flatSoundWave = 'M3 12H21';
+const stillSoundWave = 'M3 12 C5 16 10 16 12 12 C14 8 19 8 21 12';
+const soundWaveSamples = Array.from({ length: 25 }, (_, index) => {
+  const position = index / 24;
+  return { x: 3 + 18 * position, envelope: Math.sin(Math.PI * position), angle: 2 * Math.PI * position };
+});
+
+function SoundWave({ enabled }: { enabled: boolean }) {
+  const path = useRef<SVGPathElement>(null);
+  const amplitude = useRef(0);
+  const phase = useRef(0);
+
+  useEffect(() => {
+    const line = path.current;
+    if (!line) return;
+    const motion = window.matchMedia('(prefers-reduced-motion: no-preference)');
+    let frame = 0;
+    let previousTime: number | undefined;
+
+    function draw(now: number) {
+      if (!line) return;
+      const elapsed = previousTime === undefined ? 0 : Math.min(now - previousTime, 50);
+      previousTime = now;
+      const target = enabled ? 4 : 0;
+      amplitude.current += (target - amplitude.current) * (1 - Math.exp(-elapsed / 125));
+
+      if (!enabled && amplitude.current <= .035) {
+        amplitude.current = 0;
+        line.setAttribute('d', flatSoundWave);
+        return;
+      }
+
+      phase.current = (phase.current + elapsed * .0038) % (2 * Math.PI);
+      const points = soundWaveSamples.map(({ x, envelope, angle }) =>
+        `${x} ${(12 + amplitude.current * envelope * Math.sin(angle - phase.current)).toFixed(2)}`
+      );
+      line.setAttribute('d', `M${points.join('L')}`);
+      frame = requestAnimationFrame(draw);
+    }
+
+    function updateMotion() {
+      cancelAnimationFrame(frame);
+      previousTime = undefined;
+      if (motion.matches) {
+        frame = requestAnimationFrame(draw);
+      } else {
+        amplitude.current = enabled ? 4 : 0;
+        line?.setAttribute('d', enabled ? stillSoundWave : flatSoundWave);
+      }
+    }
+
+    updateMotion();
+    motion.addEventListener('change', updateMotion);
+    return () => {
+      cancelAnimationFrame(frame);
+      motion.removeEventListener('change', updateMotion);
+    };
+  }, [enabled]);
+
+  return (
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path ref={path} d={flatSoundWave} stroke="currentColor" strokeWidth="1.4"
+        strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function SoundToggle() {
   const [soundEnabled, setSoundEnabled] = useState(false);
 
   function toggleSound() {
@@ -311,6 +378,17 @@ export function Hero() {
     setSoundEnabled(enabled);
   }
 
+  if (typeof window === 'undefined' || !window.AudioContext) return null;
+
+  return (
+    <button className="hero-sound-toggle" type="button" aria-label="Site sound"
+      aria-pressed={soundEnabled} onClick={toggleSound}>
+      <SoundWave enabled={soundEnabled} />
+    </button>
+  );
+}
+
+export function Hero() {
   return (
     <section className="hero section-grid" id="about">
       <HeroStrings />
@@ -335,15 +413,6 @@ export function Hero() {
         </div>
       </div>
       <HeroArtwork />
-      {typeof window !== 'undefined' && window.AudioContext && (
-        <button className="hero-sound-toggle" type="button" aria-label="Site sound"
-          aria-pressed={soundEnabled} onClick={toggleSound}>
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d={soundEnabled ? 'M3 12c2 4 7 4 9 0s7-4 9 0' : 'M3 12h18'}
-              stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-          </svg>
-        </button>
-      )}
     </section>
   );
 }

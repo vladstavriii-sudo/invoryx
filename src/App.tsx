@@ -3,7 +3,7 @@ import type { MouseEvent } from 'react';
 import Lenis from 'lenis';
 import { listenForInteractionSounds } from './shared/interactionSound';
 import 'lenis/dist/lenis.css';
-import { Header, Hero, BrandStrip } from './pages/home/hero/Hero';
+import { Header, Hero, BrandStrip, SoundToggle } from './pages/home/hero/Hero';
 import { LearnSection } from './pages/home/what-you-will-learn/LearnSection';
 import { ProgramSection } from './pages/home/program-overview/ProgramSection';
 import { HowItWorks } from './pages/home/how-it-works/HowItWorks';
@@ -209,5 +209,5 @@ export default function App() {
     };
   }, []);
 
-  return <div className="site-page" id="top" onClick={openRegistration}><div ref={topBlur} className="viewport-blur viewport-blur-top" aria-hidden="true" /><div ref={bottomBlur} className="viewport-blur viewport-blur-bottom" aria-hidden="true" /><div className="page-rails" aria-hidden="true" /><Header /><Hero /><BrandStrip /><LearnSection /><ProgramSection /><HowItWorks /><TeamPreview /><NextStep /><StudentFeedback /><FAQ /><Registration /><Footer /><RegistrationDialog dialogRef={registrationDialog} onClose={closeRegistration} /></div>;
+  return <div className="site-page" id="top" onClick={openRegistration}><div ref={topBlur} className="viewport-blur viewport-blur-top" aria-hidden="true" /><div ref={bottomBlur} className="viewport-blur viewport-blur-bottom" aria-hidden="true" /><div className="page-rails" aria-hidden="true" /><Header /><Hero /><SoundToggle /><BrandStrip /><LearnSection /><ProgramSection /><HowItWorks /><TeamPreview /><NextStep /><StudentFeedback /><FAQ /><Registration /><Footer /><RegistrationDialog dialogRef={registrationDialog} onClose={closeRegistration} /></div>;
 }

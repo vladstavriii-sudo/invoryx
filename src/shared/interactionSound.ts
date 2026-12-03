@@ -11,22 +11,69 @@ const sounds = {
 
 let audio: AudioContext | undefined;
 let output: GainNode | undefined;
+let soundEnabled = false;
+let ambient: { gain: GainNode; voices: AudioScheduledSourceNode[] } | undefined;
 
 export function setInteractionSoundEnabled(enabled: boolean) {
-  if (enabled && !audio) {
+  soundEnabled = enabled;
+  if (enabled && (!audio || audio.state === 'closed')) {
     audio = new AudioContext();
     output = audio.createGain();
     output.connect(audio.destination);
+    ambient = undefined;
   }
   if (!audio || !output) return;
 
-  output.gain.setValueAtTime(enabled ? 1 : 0, audio.currentTime);
-  if (enabled && audio.state !== 'running') void audio.resume().catch(() => {});
+  const context = audio;
+  const now = context.currentTime;
+  output.gain.value = enabled ? 1 : 0;
+
+  if (enabled) {
+    if (context.state !== 'running') void context.resume().catch(() => {});
+    if (ambient) return;
+
+    const gain = context.createGain();
+    gain.gain.value = 0;
+    gain.gain.setTargetAtTime(.007, now, 1.2);
+    gain.connect(context.destination);
+
+    const toneMix = context.createGain();
+    toneMix.gain.value = .55;
+    toneMix.connect(gain);
+
+    const tones = [261.63, 392].map((frequency, index) => {
+      const tone = context.createOscillator();
+      tone.type = 'sine';
+      tone.frequency.value = frequency;
+      const level = context.createGain();
+      level.gain.value = index === 0 ? .7 : .3;
+      tone.connect(level);
+      level.connect(toneMix);
+      return tone;
+    });
+
+    const swell = context.createOscillator();
+    swell.frequency.value = .11;
+    const depth = context.createGain();
+    depth.gain.value = .4;
+    swell.connect(depth);
+    depth.connect(toneMix.gain);
+
+    const voices = [...tones, swell];
+    voices.forEach(voice => voice.start());
+    swell.onended = () => gain.disconnect();
+    ambient = { gain, voices };
+  } else if (ambient) {
+    const { gain, voices } = ambient;
+    ambient = undefined;
+    gain.gain.setTargetAtTime(0, now, .16);
+    voices.forEach(voice => voice.stop(now + .85));
+  }
 }
 const lastPlayed: Partial<Record<Sound, number>> = {};
 
 export function playInteractionSound(sound: Sound, pitch = 1) {
-  if (audio?.state !== 'running' || !output || output.gain.value === 0) return;
+  if (!soundEnabled || audio?.state !== 'running' || !output) return;
   const context = audio;
   const destination = output;
   const effect = sounds[sound];
