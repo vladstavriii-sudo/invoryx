@@ -1,7 +1,9 @@
-type Sound = 'button' | 'dial' | 'clock';
+type Sound = 'button' | 'press' | 'dial' | 'clock' | 'team-turn';
 
 const sounds = {
   button: { notes: [335], interval: 0, duration: .024, volume: .037, wave: 'triangle', cooldown: 95 },
+  press: { notes: [445], interval: 0, duration: .034, volume: .043, wave: 'triangle', cooldown: 65 },
+  'team-turn': { notes: [465, 440, 415, 392], interval: .068, duration: .021, volume: .016, wave: 'sine', cooldown: 240 },
   clock: { notes: [470], interval: 0, duration: .016, volume: .015, wave: 'sine', cooldown: 42 },
   dial: { notes: [392, 330].map(note => note * 2 ** (-1 / 12)), interval: .48, duration: .022, volume: .011, wave: 'triangle', cooldown: 570 },
 } satisfies Record<Sound, {
@@ -88,7 +90,8 @@ export function playInteractionSound(sound: Sound, pitch = 1) {
     oscillator.type = effect.wave;
     oscillator.frequency.value = frequency * pitch;
     envelope.gain.setValueAtTime(.0001, start);
-    envelope.gain.exponentialRampToValueAtTime(effect.volume, start + (sound === 'button' ? .004 : .001));
+    const volume = sound === 'team-turn' ? effect.volume * .65 ** index : effect.volume;
+    envelope.gain.exponentialRampToValueAtTime(volume, start + (sound === 'button' ? .004 : .001));
     envelope.gain.exponentialRampToValueAtTime(.0001, start + effect.duration);
     oscillator.connect(envelope);
     envelope.connect(destination);
@@ -111,8 +114,17 @@ export function listenForInteractionSounds() {
     playInteractionSound(button ? 'button' : 'dial');
   }
 
+  function press(event: MouseEvent) {
+    if (!desktop.matches || !(event.target instanceof Element)) return;
+    const control = event.target.closest('button, a[href], [role="button"], input[type="submit"]');
+    if (!control || control.closest(':disabled, [aria-disabled="true"]')) return;
+    playInteractionSound('press');
+  }
+
   document.addEventListener('pointerover', hover, { passive: true });
+  document.addEventListener('click', press, { capture: true });
   return () => {
     document.removeEventListener('pointerover', hover);
+    document.removeEventListener('click', press, true);
   };
 }

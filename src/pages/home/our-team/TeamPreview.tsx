@@ -1,6 +1,7 @@
 import { RevealWords } from '../../../shared/RevealWords';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
+import { playInteractionSound } from '../../../shared/interactionSound';
 import { Arrow, Button } from '../../../shared/ui';
 import founderPortrait from './assets/daniel-hartman.jpg';
 import founderMobilePortrait from './assets/daniel-hartman-mobile.jpg';
@@ -129,10 +130,13 @@ export function TeamPreview() {
       return Math.max(0, Math.min(team.length - 1, distance / travel * (team.length - 1 + finalCardHold)));
     };
 
+    const animatedDesktop = window.matchMedia(
+      '(min-width: 801px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)',
+    );
     let lastIndex = Math.round(readStep());
     setActive(lastIndex);
 
-    const update = () => {
+    const update = (event?: Event) => {
       const panel = stage.querySelector<HTMLElement>('.team-sticky-panel');
       const heading = stage.querySelector<HTMLElement>('.team-heading');
       if (panel && heading && getComputedStyle(panel).position === 'sticky') {
@@ -147,6 +151,7 @@ export function TeamPreview() {
       const index = Math.round(step);
       setActive(index);
       lastIndex = index;
+      if (event?.type === 'scroll' && animatedDesktop.matches) playInteractionSound('team-turn');
     };
 
     update();
