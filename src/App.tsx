@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import type { MouseEvent } from 'react';
 import Lenis from 'lenis';
+import { listenForInteractionSounds } from './shared/interactionSound';
 import 'lenis/dist/lenis.css';
 import { Header, Hero, BrandStrip } from './pages/home/hero/Hero';
 import { LearnSection } from './pages/home/what-you-will-learn/LearnSection';
@@ -14,6 +15,7 @@ import { Registration, RegistrationDialog } from './pages/home/registration/Regi
 import { Footer } from './pages/home/footer/Footer';
 
 export default function App() {
+  useEffect(listenForInteractionSounds, []);
   const registrationDialog = useRef<HTMLDialogElement>(null);
   const registrationAnimation = useRef<Animation | null>(null);
 
@@ -153,6 +155,57 @@ export default function App() {
     return () => {
       observer.disconnect();
       text.forEach(element => element.classList.remove('text-reveal-pending', 'text-reveal-visible'));
+    };
+  }, []);
+
+  useEffect(() => {
+    const layout = window.matchMedia('(max-width: 800px) and (prefers-reduced-motion: no-preference)');
+    const stacks = Array.from(document.querySelectorAll<HTMLElement>('.mobile-stack-track')).map(track => ({
+      track,
+      stage: track.firstElementChild as HTMLElement,
+      cards: Array.from(track.querySelectorAll<HTMLElement>('.module-card')),
+    }));
+
+    const update = () => {
+      for (const { track, stage, cards } of stacks) {
+        const top = parseFloat(getComputedStyle(stage).top);
+        const travel = track.offsetHeight - stage.offsetHeight;
+        if (!travel || !Number.isFinite(top)) continue;
+        const progress = (top - track.getBoundingClientRect().top) / travel;
+        const active = Math.max(0, Math.min(cards.length - 1, Math.floor(progress * cards.length)));
+        cards.forEach((card, index) => {
+          const depth = String(Math.max(-1, Math.min(3, active - index)));
+          if (card.dataset.stackDepth !== depth) card.dataset.stackDepth = depth;
+          card.inert = index !== active;
+        });
+      }
+    };
+
+    const reset = () => stacks.forEach(({ cards }) => cards.forEach(card => {
+      delete card.dataset.stackDepth;
+      card.inert = false;
+    }));
+
+    const refresh = () => {
+      stacks.forEach(({ track, stage, cards }) => {
+        track.style.setProperty('--stack-card-count', String(cards.length));
+        track.style.setProperty('--stack-stage-height', `${stage.offsetHeight}px`);
+      });
+      if (layout.matches) update();
+      else reset();
+    };
+
+    const observer = new ResizeObserver(refresh);
+    stacks.forEach(({ stage }) => observer.observe(stage));
+    const onScroll = () => { if (layout.matches) update(); };
+    refresh();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    layout.addEventListener('change', refresh);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      layout.removeEventListener('change', refresh);
+      reset();
     };
   }, []);
 

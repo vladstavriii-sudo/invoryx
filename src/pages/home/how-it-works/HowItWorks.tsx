@@ -22,7 +22,7 @@ function ProcessChart() {
   const curve = 'M32 492 C58 548 93 566 126 565 C257 572 368 351 491 362 C530 364 544 387 589 394 C723 428 845 245 965 155 C1023 111 1080 89 1140 111 C1176 122 1212 120 1238 108';
 
   return (
-    <>
+    <div className="process-artwork" aria-hidden="true">
       <svg className="process-chart" viewBox="0 0 1270 824" preserveAspectRatio="none" aria-hidden="true">
         <defs>
           <linearGradient id="process-trend-fade">
@@ -63,7 +63,7 @@ function ProcessChart() {
           <circle cx="29" cy="29" r="9" fill="#fffdfb" />
         </svg>
       ))}
-    </>
+    </div>
   );
 }
 

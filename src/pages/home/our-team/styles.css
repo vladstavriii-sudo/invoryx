@@ -1,3 +1,5 @@
+.team-sticky-panel { display: contents; }
+
 .team-section {
   --section-gap: clamp(56px, 6vw, 88px);
   --team-anchor-offset: calc(var(--hero-header-top) + var(--hero-header-height) + 16px);
@@ -80,6 +82,20 @@
 }
 
 .team-founder-photo { aspect-ratio: 1; }
+.team-founder-photo.team-photo-mobile { display: none; }
+
+@media (min-width: 801px) {
+  .team-profile > :is(.team-founder-photo, .team-portrait) {
+    grid-area: 1 / 1;
+    display: block;
+    min-width: 0;
+    max-width: 202px;
+  }
+
+  .team-profile > .team-photo-mobile { display: none; }
+  .team-profile > .team-founder-copy { grid-area: 1 / 2; }
+  .team-profile > .team-experience { grid-area: 1 / 3; }
+}
 
 .team-founder-copy,
 .team-experience {
@@ -352,6 +368,8 @@
     padding-block: 14px;
   }
 
-  .team-section-stacked .team-founder-photo { max-width: 150px; }
+  @media (min-width: 801px) {
+    .team-section-stacked .team-founder-photo { max-width: 150px; }
+  }
   .team-section-stacked .team-founder-copy p + p { margin-top: 8px; }
 }

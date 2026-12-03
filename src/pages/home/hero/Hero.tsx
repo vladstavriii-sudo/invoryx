@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FocusEvent, PointerEvent } from 'react';
 import { Logo, Button } from '../../../shared/ui';
+import { playInteractionSound, setInteractionSoundEnabled } from '../../../shared/interactionSound';
 import { HeroStrings } from './HeroStrings';
 import marketSummaryPhone from './assets/market-summary-phone.png';
 import btcChartPhone from './assets/btc-chart-phone.png';
@@ -22,29 +23,27 @@ function HeaderLinks({ onNavigate }: { onNavigate?: () => void }) {
 
 export function Header() {
   const [compact, setCompact] = useState(false);
+  const [scrollingDown, setScrollingDown] = useState(false);
+  const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 800px)').matches);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const header = useRef<HTMLElement>(null);
   const menuToggle = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const hero = document.querySelector<HTMLElement>('.hero');
+    const mobileLayout = window.matchMedia('(max-width: 800px)');
     let previousY = Math.max(0, window.scrollY);
 
     function updateHeader() {
       const currentY = Math.max(0, window.scrollY);
       setCompact(currentY > 40);
-
-      if (!hero || hero.getBoundingClientRect().bottom > 0) {
-        setHidden(false);
+      setMobile(mobileLayout.matches);
+      if (mobileLayout.matches || currentY <= 40) {
+        setScrollingDown(false);
         previousY = currentY;
-        return;
+      } else if (Math.abs(currentY - previousY) >= 4) {
+        setScrollingDown(currentY > previousY);
+        previousY = currentY;
       }
-
-      const delta = currentY - previousY;
-      if (Math.abs(delta) < 6) return;
-      setHidden(delta > 0);
-      previousY = currentY;
     }
 
     updateHeader();
@@ -78,12 +77,12 @@ export function Header() {
     };
   }, [menuOpen]);
 
-  const showMenuToggle = compact || menuOpen;
+  const showMenuToggle = mobile || compact || menuOpen;
 
   return (
     <>
       <div className={menuOpen ? "header-backdrop is-visible" : "header-backdrop"} aria-hidden="true" />
-      <header ref={header} className={`site-header${showMenuToggle ? ' is-compact' : ''}${menuOpen ? ' is-menu-open' : ''}${hidden && !menuOpen ? ' is-scroll-hidden' : ''}`}>
+      <header ref={header} className={`site-header${showMenuToggle ? ' is-compact' : ''}${menuOpen ? ' is-menu-open' : ''}${scrollingDown && !menuOpen ? ' is-scrolling-down' : ''}`}>
         <Logo />
         <button
           className="header-menu-toggle"
@@ -95,6 +94,7 @@ export function Header() {
           aria-controls="header-navigation"
           onClick={() => setMenuOpen(open => !open)}
         >
+          <span className="header-menu-text" aria-hidden="true">{menuOpen ? 'Close' : 'Menu'}</span>
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
               <path className="header-menu-line header-menu-line-top" d="M3 10h14" />
@@ -206,6 +206,7 @@ function HeroArtwork() {
     if (!element) return;
 
     let frame = 0;
+    const desktopSound = window.matchMedia('(min-width: 801px) and (hover: hover) and (pointer: fine)');
     const spin = (event: globalThis.PointerEvent) => {
       if (event.pointerType !== 'mouse') return;
 
@@ -221,17 +222,28 @@ function HeroArtwork() {
         const entryAngle = Math.abs(parseFloat(getComputedStyle(effect.target).getPropertyValue('--dial-entry-angle')));
         // The entrance easing starts at 6× its average angular speed (.72 / .12).
         const extraRate = entryAngle * 6 * duration / (360 * 1800);
-        return [{ animation, extraRate }];
+        return [{ animation, extraRate, duration }];
       });
       if (!drifts.length) return;
 
       cancelAnimationFrame(frame);
       const start = performance.now();
+      const { extraRate, duration } = drifts[0];
+      const degreesPerMillisecond = 360 * extraRate / duration;
+      const degreesPerTick = 3 * 360 / dialTickCount;
+      let tickIndex = -1;
 
       function decelerate(now: number) {
         const progress = Math.min(1, (now - start) / 1800);
         const impulse = (1 - progress) ** 4;
         drifts.forEach(({ animation, extraRate }) => animation.updatePlaybackRate(1 + extraRate * impulse));
+        // Integrate the same fourth-power slowdown used for the rotation above.
+        const travelled = degreesPerMillisecond * 1800 * (1 - (1 - progress) ** 5) / 5;
+        const nextTick = Math.floor(travelled / degreesPerTick);
+        if (desktopSound.matches && nextTick !== tickIndex) {
+          playInteractionSound('clock', 2 ** (-(1 + nextTick % 2) / 12));
+          tickIndex = nextTick;
+        }
         if (progress < 1) frame = requestAnimationFrame(decelerate);
       }
 
@@ -271,6 +283,8 @@ function HeroArtwork() {
           ))}
         </g>
         <circle cx="500" cy="500" r="374" fill="none" stroke="#d9471a" strokeOpacity=".12" />
+        <circle className="hero-dial-sound-ring" cx="500" cy="500" r="463" fill="none" stroke="transparent" strokeWidth="72" />
+        <circle className="hero-dial-sound-ring" cx="500" cy="500" r="401" fill="none" stroke="transparent" strokeWidth="52" />
       </svg>
       <div className="hero-phones">
         <HeroPhone src={marketSummaryPhone} position="first" />
@@ -289,6 +303,14 @@ function HeroWord({ children, order }: { children: string; order: number }) {
 }
 
 export function Hero() {
+  const [soundEnabled, setSoundEnabled] = useState(false);
+
+  function toggleSound() {
+    const enabled = !soundEnabled;
+    setInteractionSoundEnabled(enabled);
+    setSoundEnabled(enabled);
+  }
+
   return (
     <section className="hero section-grid" id="about">
       <HeroStrings />
@@ -313,6 +335,15 @@ export function Hero() {
         </div>
       </div>
       <HeroArtwork />
+      {typeof window !== 'undefined' && window.AudioContext && (
+        <button className="hero-sound-toggle" type="button" aria-label="Site sound"
+          aria-pressed={soundEnabled} onClick={toggleSound}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d={soundEnabled ? 'M3 12c2 4 7 4 9 0s7-4 9 0' : 'M3 12h18'}
+              stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+          </svg>
+        </button>
+      )}
     </section>
   );
 }

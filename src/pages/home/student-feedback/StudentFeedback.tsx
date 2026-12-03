@@ -79,8 +79,8 @@ export function StudentFeedback() {
           <p>Real feedback from traders focused on long-term consistency.</p>
         </div>
         <div className="feedback-controls">
-          <button type="button" className="button button-light feedback-prev" aria-label="Previous review" aria-controls="feedback-track" disabled={edges.start} onClick={event => move(event, -1)}><span className="feedback-pulse" aria-hidden="true" /><Arrow /></button>
-          <button type="button" className="button button-light" aria-label="Next review" aria-controls="feedback-track" disabled={edges.end} onClick={event => move(event, 1)}><span className="feedback-pulse" aria-hidden="true" /><Arrow /></button>
+          <button type="button" className="button button-light carousel-arrow carousel-prev" aria-label="Previous review" aria-controls="feedback-track" disabled={edges.start} onClick={event => move(event, -1)}><span className="feedback-pulse" aria-hidden="true" /><Arrow /></button>
+          <button type="button" className="button button-light carousel-arrow" aria-label="Next review" aria-controls="feedback-track" disabled={edges.end} onClick={event => move(event, 1)}><span className="feedback-pulse" aria-hidden="true" /><Arrow /></button>
         </div>
       </header>
       <div className="feedback-track" id="feedback-track" ref={track} tabIndex={0} role="region" aria-label="Student reviews">

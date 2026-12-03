@@ -39,8 +39,8 @@
   padding-bottom: 2px;
 }
 
-.feedback-controls .button { width: 54px; padding: 0; }
-.feedback-controls .button:disabled { cursor: default; }
+.carousel-arrow { width: 54px; padding: 0; }
+.carousel-arrow:disabled { cursor: default; }
 .feedback-pulse {
   position: absolute;
   inset: 0;
@@ -49,7 +49,7 @@
 }
 
 .feedback-controls .arrow { position: relative; }
-.feedback-prev .arrow { transform: rotate(180deg); }
+.carousel-prev .arrow { transform: rotate(180deg); }
 
 .feedback-track {
   display: flex;

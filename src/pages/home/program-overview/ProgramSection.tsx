@@ -1,3 +1,4 @@
+import { playInteractionSound } from '../../../shared/interactionSound';
 import { RevealWords } from '../../../shared/RevealWords';
 import { useLayoutEffect, useRef } from 'react';
 import foundations from './assets/market-foundations.png';
@@ -62,9 +63,36 @@ export function ProgramSection() {
     const cards = grid?.querySelectorAll('.module-card');
     const first = cards?.[0];
     const last = cards?.[cards.length - 1];
-    if (!grid || !first || !last) return;
+    const track = grid?.querySelector<HTMLElement>('.module-marker-track');
+    const marker = track?.querySelector('.module-marker');
+    if (!grid || !first || !last || !track || !marker) return;
+
+    const desktop = window.matchMedia('(min-width: 801px) and (hover: hover) and (pointer: fine)');
+    const pixelsPerTick = 26;
+    let previousOffset: number | undefined;
+    let travel = 0;
+    let tick = 0;
+
+    function updateMarkerSound() {
+      if (!desktop.matches || !track || !marker) return;
+      const bounds = marker.getBoundingClientRect();
+      const offset = bounds.top - track.getBoundingClientRect().top;
+      if (previousOffset !== undefined && bounds.bottom > 0 && bounds.top < window.innerHeight) {
+        travel += Math.abs(offset - previousOffset);
+        if (travel >= pixelsPerTick) {
+          travel %= pixelsPerTick;
+          playInteractionSound('clock', 2 ** (-(1 + tick % 2) / 12));
+          tick += 1;
+        }
+      } else {
+        travel = 0;
+      }
+      previousOffset = offset;
+    }
 
     const updateTrack = () => {
+      previousOffset = undefined;
+      travel = 0;
       grid.style.setProperty('--marker-start', `${first.getBoundingClientRect().height / 2}px`);
       grid.style.setProperty('--marker-end', `${last.getBoundingClientRect().height / 2}px`);
     };
@@ -73,16 +101,24 @@ export function ProgramSection() {
     const observer = new ResizeObserver(updateTrack);
     observer.observe(first);
     observer.observe(last);
-    return () => observer.disconnect();
+    window.addEventListener('scroll', updateMarkerSound, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', updateMarkerSound);
+    };
   }, []);
 
   return (
     <section className="program-section section-grid" id="program">
-      <div className="section-title centered-title"><h2><RevealWords text="Program" />{' '}<em className="heading-accent"><RevealWords text="Overview" start={1} /></em></h2><p>A structured curriculum designed to develop systematic trading skills step by step.</p></div>
-      <div className="module-grid" ref={gridRef}>
-        {modules.map(module => <ModuleCard module={module} key={module.number} />)}
-        <div className="module-marker-track" aria-hidden="true">
-          <img className="module-marker" src={marker} alt="" />
+      <div className="mobile-stack-track">
+        <div className="program-stage">
+        <div className="section-title centered-title"><h2><RevealWords text="Program" />{' '}<em className="heading-accent"><RevealWords text="Overview" start={1} /></em></h2><p>A structured curriculum designed to develop systematic trading skills step by step.</p></div>
+          <div className="module-grid" ref={gridRef}>
+            {modules.map(module => <ModuleCard module={module} key={module.number} />)}
+            <div className="module-marker-track" aria-hidden="true">
+              <img className="module-marker" src={marker} alt="" />
+            </div>
+          </div>
         </div>
       </div>
     </section>

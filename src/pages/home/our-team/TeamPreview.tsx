@@ -1,8 +1,9 @@
 import { RevealWords } from '../../../shared/RevealWords';
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import { Button } from '../../../shared/ui';
+import { Arrow, Button } from '../../../shared/ui';
 import founderPortrait from './assets/daniel-hartman.jpg';
+import founderMobilePortrait from './assets/daniel-hartman-mobile.jpg';
 import sophiaPortrait from './assets/sophia-bennett.jpg';
 import ethanPortrait from './assets/ethan-brooks.jpg';
 import michaelPortrait from './assets/michael-rivera.jpg';
@@ -70,14 +71,28 @@ function TeamMetric({ metric, suffix }: { metric: string; suffix: string }) {
   );
 }
 
+function scrollGeometry(section: HTMLElement, overview: HTMLElement) {
+  const panel = section.querySelector<HTMLElement>('.team-sticky-panel');
+  const spacer = section.querySelector<HTMLElement>('.team-scroll-spacer');
+  if (panel && spacer && getComputedStyle(panel).position === 'sticky') {
+    const top = parseFloat(getComputedStyle(panel).top);
+    const start = spacer.getBoundingClientRect().top - panel.offsetHeight;
+    return { distance: top - start, travel: Math.max(1, spacer.offsetHeight) };
+  }
+
+  return { distance: -section.getBoundingClientRect().top, travel: Math.max(1, section.offsetHeight - overview.offsetHeight) };
+}
+
 export function TeamPreview() {
   const section = useRef<HTMLElement>(null);
   const overview = useRef<HTMLDivElement>(null);
+  const cards = useRef<HTMLDivElement>(null);
+  const [mobileActive, setMobileActive] = useState(0);
   const [active, setActive] = useState(0);
   const [stacked, setStacked] = useState(false);
 
   useEffect(() => {
-    const media = window.matchMedia('(min-width: 801px) and (min-height: 480px)');
+    const media = window.matchMedia('(min-width: 801px) and (min-height: 480px), (max-width: 800px) and (prefers-reduced-motion: no-preference)');
     const updateMode = () => setStacked(media.matches);
     updateMode();
     media.addEventListener('change', updateMode);
@@ -110,15 +125,23 @@ export function TeamPreview() {
     if (!stacked || !track || !stage) return;
 
     const readStep = () => {
-      const travel = Math.max(1, track.offsetHeight - stage.offsetHeight);
-      const progress = Math.max(0, -track.getBoundingClientRect().top / travel);
-      return Math.min(team.length - 1, progress * (team.length - 1 + finalCardHold));
+      const { distance, travel } = scrollGeometry(track, stage);
+      return Math.max(0, Math.min(team.length - 1, distance / travel * (team.length - 1 + finalCardHold)));
     };
 
     let lastIndex = Math.round(readStep());
     setActive(lastIndex);
 
     const update = () => {
+      const panel = stage.querySelector<HTMLElement>('.team-sticky-panel');
+      const heading = stage.querySelector<HTMLElement>('.team-heading');
+      if (panel && heading && getComputedStyle(panel).position === 'sticky') {
+        const headerBottom = parseFloat(getComputedStyle(panel).top) - 32;
+        const remaining = heading.getBoundingClientRect().bottom - headerBottom;
+        heading.style.setProperty('--team-heading-opacity', String(Math.max(0, Math.min(1, remaining / 80))));
+      } else {
+        heading?.style.removeProperty('--team-heading-opacity');
+      }
       const step = readStep();
       if (Math.abs(step - lastIndex) < .54) return;
       const index = Math.round(step);
@@ -126,6 +149,7 @@ export function TeamPreview() {
       lastIndex = index;
     };
 
+    update();
     window.addEventListener('scroll', update, { passive: true });
     window.addEventListener('resize', update);
     return () => {
@@ -133,6 +157,21 @@ export function TeamPreview() {
       window.removeEventListener('resize', update);
     };
   }, [stacked]);
+
+  function moveProfile(index: number) {
+    const track = cards.current;
+    const stage = overview.current;
+    const container = section.current;
+    if (stacked && stage && container) {
+      const { distance, travel } = scrollGeometry(container, stage);
+      window.scrollTo({ top: window.scrollY - distance
+        + index * travel / (team.length - 1 + finalCardHold), behavior: 'instant' });
+    } else if (track) {
+      track.scrollTo({ left: index * track.clientWidth, behavior: 'instant' });
+    }
+  }
+
+  const visibleIndex = stacked ? active : mobileActive;
 
   return (
     <section ref={section} className={`team-section section-grid${stacked ? ' team-section-stacked' : ''}`} id="team" aria-labelledby="team-title" style={{ '--team-track-steps': team.length - 1 + finalCardHold } as CSSProperties}>
@@ -146,29 +185,45 @@ export function TeamPreview() {
           <p>We build trading education around discipline, logic, and structured decision-making.</p>
         </header>
 
-        <div className="team-cards">
-          {team.map((member, index) => (
-            <article
-              className="team-founder team-profile"
-              data-stack-depth={stacked ? Math.max(-1, Math.min(3, active - index)) : undefined}
-              aria-hidden={stacked && index !== active ? true : undefined}
-              id={!stacked && index === 1 ? 'team-members' : undefined}
-              key={member.name}
-            >
-              <img className="team-founder-photo" src={member.image} alt="" loading="lazy" />
-              <div className="team-founder-copy">
-                <span>{member.role}</span>
-                <h3><RevealWords text={member.name} /></h3>
-                <p>{member.bio}</p>
-                <p>{member.detail}</p>
-              </div>
-              <div className="team-experience">
-                <div className="team-experience-dial" aria-hidden="true" />
-                <TeamMetric metric={member.metric} suffix={member.suffix} />
-                <p>{member.caption}</p>
-              </div>
-            </article>
-          ))}
+        <div className="team-sticky-panel">
+          <div className="team-cards" id="team-profiles" ref={cards} onScroll={event => {
+            const track = event.currentTarget;
+            if (!stacked && track.clientWidth) setMobileActive(Math.round(track.scrollLeft / track.clientWidth));
+          }}>
+            {team.map((member, index) => (
+              <article
+                className="team-founder team-profile"
+                data-stack-depth={stacked ? Math.max(-1, Math.min(3, active - index)) : undefined}
+                aria-hidden={stacked && index !== active ? true : undefined}
+                id={!stacked && index === 1 ? 'team-members' : undefined}
+                key={member.name}
+              >
+                <img className="team-founder-photo team-photo-desktop" src={member.image} alt="" loading="lazy" />
+                <img className="team-founder-photo team-photo-mobile" src={index === 0 ? founderMobilePortrait : member.image} alt="" loading="lazy" />
+                <div className="team-founder-copy">
+                  <span>{member.role}</span>
+                  <h3><RevealWords text={member.name} /></h3>
+                  <p>{member.bio}</p>
+                  <p>{member.detail}</p>
+                </div>
+                <div className="team-experience">
+                  <div className="team-experience-dial" aria-hidden="true" />
+                  <TeamMetric metric={member.metric} suffix={member.suffix} />
+                  <p>{member.caption}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div className="team-mobile-controls">
+            <div className="team-actions">
+              <button type="button" className="button button-light carousel-arrow carousel-prev" aria-label="Previous team member" aria-controls="team-profiles" disabled={visibleIndex === 0} onClick={() => moveProfile(visibleIndex - 1)}><Arrow /></button>
+              <button type="button" className="button button-light carousel-arrow" aria-label="Next team member" aria-controls="team-profiles" disabled={visibleIndex === team.length - 1} onClick={() => moveProfile(visibleIndex + 1)}><Arrow /></button>
+            </div>
+            <span className="team-pagination" aria-live="polite">
+              <strong>{visibleIndex + 1}</strong><span>/{team.length}</span>
+            </span>
+          </div>
         </div>
 
         <div className="team-overview-footer">

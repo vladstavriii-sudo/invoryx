@@ -1,5 +1,5 @@
 import { RevealWords } from '../../../shared/RevealWords';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Arrow } from '../../../shared/ui';
 
 const questions = [
@@ -13,8 +13,20 @@ const questions = [
   ['Is there ongoing support?', 'Book an intro call and our team can explain the learning process and available support.'],
 ];
 
+const mobileOrder = [0, 2, 4, 6, 1, 3, 5, 7];
+
 export function FAQ() {
-  const [activeQuestion, setActiveQuestion] = useState<number | null>(null);
+  const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 800px)').matches);
+  const [activeQuestion, setActiveQuestion] = useState<number | null>(mobile ? 0 : null);
+
+  useEffect(() => {
+    const layout = window.matchMedia('(max-width: 800px)');
+    const update = () => setMobile(layout.matches);
+    layout.addEventListener('change', update);
+    return () => layout.removeEventListener('change', update);
+  }, []);
+
+  const order = mobile ? mobileOrder : questions.map((_, index) => index);
 
   return (
     <section className="faq-section section-grid" id="faq" aria-labelledby="faq-title">
@@ -23,7 +35,8 @@ export function FAQ() {
         <h2 id="faq-title"><RevealWords text="Common" />{' '}<em className="heading-accent"><RevealWords text="Questions" start={1} /></em></h2>
       </header>
       <div className="faq-list" role="group" aria-labelledby="faq-title">
-        {questions.map(([question, answer], index) => {
+        {order.map(index => {
+          const [question, answer] = questions[index];
           const open = activeQuestion === index;
           const answerId = `faq-answer-${index}`;
           return (

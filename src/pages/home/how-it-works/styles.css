@@ -9,6 +9,13 @@
   background: linear-gradient(155deg, transparent 42%, #ff986633 70%, #ff8a57 100%);
 }
 
+.process-artwork {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
 .process-chart {
   position: absolute;
   inset: 0;

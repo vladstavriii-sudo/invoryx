@@ -62,6 +62,10 @@ export function HeroStrings() {
 
     function move(event: PointerEvent) {
       if (!canvas || !motion.matches || event.pointerType !== 'mouse') return;
+      if (event.target instanceof Element && event.target.closest('.hero-dial-sound-ring')) {
+        release();
+        return;
+      }
       const bounds = canvas.getBoundingClientRect();
       pointer = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
       if (!frame) frame = requestAnimationFrame(tick);

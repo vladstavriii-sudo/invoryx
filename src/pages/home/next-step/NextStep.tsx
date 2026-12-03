@@ -2,6 +2,7 @@ import { RevealWords } from '../../../shared/RevealWords';
 import { Button } from '../../../shared/ui';
 import checkCircle from './assets/check-circle.svg';
 import phoneInHand from './assets/phone-in-hand.png';
+import mobilePhoneInHand from './assets/phone-in-hand-mobile.webp';
 
 export function NextStep() {
   return (
@@ -13,7 +14,10 @@ export function NextStep() {
           <p>Join a program designed to help you build clear thinking, discipline, and consistency in trading.</p>
           <Button secondary arrow href="#registration">Start Learning</Button>
         </div>
-        <img className="next-step-phone" src={phoneInHand} alt="" loading="lazy" />
+        <picture>
+          <source media="(max-width: 800px)" srcSet={mobilePhoneInHand} width="681" height="1241" />
+          <img className="next-step-phone" src={phoneInHand} alt="" width="1278" height="1146" decoding="async" />
+        </picture>
       </div>
     </section>
   );
