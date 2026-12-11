@@ -200,11 +200,11 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .team-profile[data-dial-visible]:not([aria-hidden="true"]) .team-experience-dial::before {
-    animation: team-dial-turn 900ms cubic-bezier(.16, 1, .3, 1) both;
+    animation: team-dial-turn 1300ms cubic-bezier(.22, .65, .35, 1) 120ms both;
   }
 
   .team-profile[data-dial-visible]:not([aria-hidden="true"]) .team-experience-dial::after {
-    animation: team-dial-marker-in 680ms cubic-bezier(.22, 1, .36, 1) both;
+    animation: team-dial-marker-in 1300ms cubic-bezier(.22, .65, .35, 1) 120ms both;
   }
 
   .team-profile[data-dial-visible]:not([aria-hidden="true"]) .team-metric-reel {
@@ -247,7 +247,7 @@
 }
 
 @keyframes team-dial-turn {
-  from { transform: rotate(38deg); }
+  from { transform: rotate(56deg); }
   to { transform: rotate(0deg); }
 }
 
