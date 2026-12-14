@@ -410,3 +410,167 @@
   .ivx-network__wire { stroke-dashoffset: 0; }
   .ivx-network__element { opacity: 1; }
 }
+
+/* Risk Management: the same surface expands from upload status into a ledger. */
+.ivx-risk-upload { isolation: isolate; height: 100%; --load-height: clamp(48px, 4.6cqw, 65px); }
+.learn-window-stage .ivx-risk-upload__surface {
+  position: absolute;
+  left: 0;
+  right: calc(-1 * var(--panel-inset) - 12px);
+  top: 38%;
+  height: var(--load-height);
+  border-radius: 22px;
+  overflow: hidden;
+  opacity: 0;
+  background: #fff;
+  box-shadow: 0 0 0 1px #eaded7, 0 3px 12px #813a1510, 0 10px 26px -10px #f1773b35;
+}
+.ivx-risk-upload__upload { position: absolute; inset: 0; overflow: hidden; }
+.ivx-risk-upload__message {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  height: var(--load-height);
+  padding: 0 18px;
+  font-size: clamp(14px, 1.4cqw, 19px);
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.ivx-risk-upload__loader {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  overflow: visible;
+  color: var(--brand);
+}
+.ivx-risk-upload__track, .ivx-risk-upload__progress {
+  stroke: currentColor;
+  stroke-width: 1.8;
+  transform-origin: center;
+  transform: rotate(-90deg);
+}
+.ivx-risk-upload__track { opacity: .15; }
+.ivx-risk-upload__progress { stroke-linecap: round; stroke-dasharray: 18 100; }
+.ivx-risk-upload__check {
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transform-origin: center;
+}
+.ivx-risk-upload__status { position: relative; display: grid; }
+.ivx-risk-upload__status span { grid-area: 1 / 1; }
+.ivx-risk-upload__status span:last-child { opacity: 0; }
+.ivx-risk-upload__count { position: relative; width: 3ch; height: 1.3em; color: #a39a94; font-variant-numeric: tabular-nums; }
+.ivx-risk-upload__count span { position: absolute; inset: 0; opacity: 0; }
+.ivx-risk-upload__count span:first-child { opacity: 1; }
+
+.ivx-risk-upload__table {
+  position: absolute;
+  inset: 0;
+  padding: 12px 18px 0;
+  opacity: 0;
+}
+.ivx-risk-upload__row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20% 29% 28% 23%;
+  align-items: center;
+  min-height: 38px;
+  border-bottom: 1px solid #eee9e5;
+  padding-inline: 7px;
+  padding-right: calc(var(--panel-inset) * .35 + 8px);
+  font-size: clamp(10px, 1.15cqw, 15px);
+  color: #423b37;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ivx-risk-upload__row span:nth-child(3) { text-align: right; padding-right: 12px; }
+.ivx-risk-upload__head { min-height: 30px; color: #94908c; font-size: clamp(9px, .95cqw, 13px); }
+.ivx-risk-upload__fade {
+  pointer-events: none;
+  position: absolute;
+  inset: 46% 0 0;
+  background: linear-gradient(to bottom, transparent, #fff 85%);
+  backdrop-filter: blur(3px);
+  mask-image: linear-gradient(to bottom, transparent, #000 75%);
+}
+.ivx-risk-upload.is-started .ivx-risk-upload__surface { animation: ivx-import-surface 11200ms cubic-bezier(.32, .12, .24, 1) both,
+    ivx-import-outline 1100ms ease-out 3; }
+.ivx-risk-upload.is-started .ivx-risk-upload__upload { animation: ivx-import-text-out 320ms ease 3070ms forwards; }
+.ivx-risk-upload.is-started .ivx-risk-upload__progress { animation: ivx-import-progress 2450ms cubic-bezier(.32,.1,.24,1) both; }
+.ivx-risk-upload.is-started .ivx-risk-upload__track { animation: ivx-import-hide 260ms ease 2220ms forwards; }
+.ivx-risk-upload.is-started .ivx-risk-upload__check { animation: ivx-import-check 420ms var(--ease) 2280ms both; }
+.ivx-risk-upload.is-started .ivx-risk-upload__status span:last-child { animation: ivx-import-text-in 280ms var(--ease) 2200ms both; }
+.ivx-risk-upload.is-started .ivx-risk-upload__status span:first-child { animation: ivx-import-text-out 200ms ease 2200ms forwards; }
+.ivx-risk-upload.is-started .ivx-risk-upload__count span { animation: ivx-import-count 1100ms linear forwards; }
+.ivx-risk-upload.is-started .ivx-risk-upload__count span:nth-child(2) { animation-delay: 1100ms; }
+.ivx-risk-upload.is-started .ivx-risk-upload__count span:nth-child(3) { animation: ivx-import-text-in 280ms var(--ease) 2200ms both; }
+.ivx-risk-upload.is-started .ivx-risk-upload__table { animation: ivx-import-ledger 520ms var(--ease) 3500ms both, ivx-import-text-out 280ms ease 10365ms forwards; }
+.ivx-risk-upload.is-started .ivx-risk-upload__head {
+  animation: ivx-import-row 420ms var(--ease) 3540ms both;
+}
+.ivx-risk-upload.is-started .ivx-risk-upload__row:not(.ivx-risk-upload__head) {
+  animation: ivx-import-row 480ms var(--ease) calc(3710ms + var(--row) * 135ms) both;
+}
+.ivx-risk-upload.is-repeating { --import-start-opacity: 1; --import-start-y: 0px; }
+@keyframes ivx-import-surface {
+  0% { opacity: var(--import-start-opacity, 0); transform: translateY(var(--import-start-y, 8px)); }
+  3.34%, 27.05% { opacity: 1; transform: none; top: 38%; height: var(--load-height); border-radius: 22px; }
+  37.05%, 94.7% { opacity: 1; transform: none; top: 5px; height: max(240px, calc(100% + 32px)); border-radius: 16px; }
+  100% { opacity: 1; transform: none; top: 38%; height: var(--load-height); border-radius: 22px; }
+}
+@keyframes ivx-import-progress {
+  0% { stroke-dasharray: 18 100; transform: rotate(-90deg); opacity: 1; }
+  40% { stroke-dasharray: 35 100; transform: rotate(270deg); opacity: 1; }
+  80% { stroke-dasharray: 67 100; transform: rotate(630deg); opacity: 1; }
+  91% { stroke-dasharray: 100 100; transform: rotate(630deg); opacity: 1; }
+  100% { stroke-dasharray: 100 100; transform: rotate(630deg) scale(.88); opacity: 0; }
+}
+@keyframes ivx-import-check {
+  0% { opacity: 1; stroke-dashoffset: 1; transform: scale(.84); }
+  72% { opacity: 1; stroke-dashoffset: 0; transform: scale(1.06); }
+  100% { opacity: 1; stroke-dashoffset: 0; transform: scale(1); }
+}
+@keyframes ivx-import-text-in {
+  from { opacity: 0; transform: translateY(5px); filter: blur(2px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes ivx-import-text-out {
+  from { opacity: 1; transform: translateY(0); filter: blur(0); }
+  to { opacity: 0; transform: translateY(-5px); filter: blur(2px); }
+}
+@keyframes ivx-import-hide { to { opacity: 0; } }
+@keyframes ivx-import-outline {
+  0%, 78%, 100% {
+    box-shadow: 0 0 0 1px #eaded7, 0 3px 12px #813a1510, 0 10px 26px -10px #f1773b35;
+  }
+  24% {
+    box-shadow: 0 0 0 1px #ff511a99, 0 0 11px #ff511a20, 0 10px 26px -10px #f1773b35;
+  }
+}
+@keyframes ivx-import-count {
+  0% { opacity: 0; transform: translateY(4px); filter: blur(1px); }
+  13%, 86% { opacity: 1; transform: translateY(0); filter: blur(0); }
+  100% { opacity: 0; transform: translateY(-4px); filter: blur(1px); }
+}
+@keyframes ivx-import-ledger {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ivx-import-row {
+  from { opacity: 0; transform: translateY(-7px); filter: blur(2px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ivx-risk-upload.is-started * { animation: none !important; }
+  .ivx-risk-upload .ivx-risk-upload__upload { display: none; }
+  .learn-window-stage .ivx-risk-upload__surface { opacity: 1; top: 5px; height: max(240px, calc(100% + 32px)); border-radius: 16px; }
+  .ivx-risk-upload__table { opacity: 1; }
+}

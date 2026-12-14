@@ -1,72 +1,61 @@
-import React, { useRef } from "react";
-import { useSteps, useCountUp, fmt, cx } from "./hooks";
-import { PanelHeader, Pill, IconRisk } from "./ui";
+import React, { useEffect, useRef, useState } from "react";
+import { cx, useInView } from "./hooks";
 
-const SEGMENTS = 24;
-const USED = 0.4; // % дневного риска из лимита 1.0%
-
-// 0 idle · 1 ввод · 2 расчёт позиции · 3 дневной лимит · 4 hold · 5 fade-out
-const DURATIONS = [500, 1500, 1400, 1500, 2600];
+const TRANSACTIONS = [
+  ["Dec 12", "BTC/USD", "+$250.00", "Spot"],
+  ["Dec 11", "ETH/USD", "−$85.00", "Spot"],
+  ["Dec 10", "SOL/USD", "+$120.00", "Margin"],
+  ["Dec 09", "BTC/USD", "−$60.00", "Margin"],
+  ["Dec 08", "ETH/USD", "+$175.00", "Spot"],
+  ["Dec 07", "USDC/USD", "+$500.00", "Cash"],
+];
 
 export default function RiskManagementGraphic({ className }) {
   const ref = useRef(null);
-  const { step, inView } = useSteps(ref, DURATIONS);
-  const on = (n) => step >= n && step < 5;
+  const inView = useInView(ref);
+  const [started, setStarted] = useState(false);
+  const [cycle, setCycle] = useState(0);
 
-  const balance = useCountUp(on(1) ? 25000 : 0, 1000);
-  const risk = useCountUp(on(1) ? 1 : 0, 1000);
-  const stop = useCountUp(on(1) ? 2.4 : 0, 1000);
-  const size = useCountUp(on(2) ? 10416 : 0, 1100);
-  const used = useCountUp(on(3) ? USED : 0, 900);
-  const lit = Math.round((used / 1) * SEGMENTS);
+  useEffect(() => {
+    if (inView) setStarted(true);
+  }, [inView]);
 
   return (
-    <div ref={ref} className={cx("ivx-art ivx-rm", !inView && "is-paused", className)} aria-hidden="true">
-      <div className="ivx-panel">
-        <PanelHeader
-          icon={<IconRisk />}
-          title="Position sizing"
-          sub="Fixed fractional · 1R = 1%"
-          right={<Pill tone={on(3) ? "accent" : step >= 1 && step < 5 ? "busy" : "neutral"}>{on(3) ? "Within limit" : "Calculating"}</Pill>}
-        />
-
-        <div className="ivx-bd">
-          <div className="ivx-fields">
-            <Field label="Balance" value={`$${fmt(balance)}`} active={step === 1} />
-            <Field label="Risk" value={`${fmt(risk, 1)}%`} active={step === 1} />
-            <Field label="Stop" value={`${fmt(stop, 1)}%`} active={step === 1} />
-          </div>
-
-          <div className="ivx-rm__split">
-            <div className={cx("ivx-rm__stat", on(2) && "is-on")}>
-              <span>Position size</span>
-              <b>
-                ${fmt(size)}<small> · risk $250</small>
-              </b>
-            </div>
-            <div className={cx("ivx-rm__stat", on(3) && "is-on")}>
-              <span>Daily risk used</span>
-              <b>
-                {fmt(used, 1)}%<small> / 1.0%</small>
-              </b>
-              <div className="ivx-seg">
-                {Array.from({ length: SEGMENTS }, (_, i) => (
-                  <i key={i} className={i < lit ? "is-on" : ""} />
-                ))}
-              </div>
-            </div>
+    <div ref={ref} className={cx("ivx-art ivx-risk-upload", started && "is-started", !inView && "is-paused", cycle > 0 && "is-repeating", className)} aria-hidden="true">
+      <div
+        key={cycle}
+        className="ivx-risk-upload__surface ivx-panel"
+        onAnimationEnd={(event) => {
+          if (event.target === event.currentTarget && event.animationName === "ivx-import-surface") {
+            setCycle((previous) => previous + 1);
+          }
+        }}
+      >
+        <div className="ivx-risk-upload__upload">
+          <div className="ivx-risk-upload__message">
+            <svg className="ivx-risk-upload__loader" viewBox="0 0 24 24" fill="none">
+              <circle className="ivx-risk-upload__track" cx="12" cy="12" r="8.5" />
+              <circle className="ivx-risk-upload__progress" cx="12" cy="12" r="8.5" pathLength="100" />
+              <path className="ivx-risk-upload__check" d="m6 12 4 4 8-8" pathLength="1" />
+            </svg>
+            <span className="ivx-risk-upload__status"><span>Uploading</span><span>Uploaded</span></span>
+            <span className="ivx-risk-upload__count">
+              {[1, 2, 3].map((number) => <span key={number}>{number}/3</span>)}
+            </span>
           </div>
         </div>
+        <div className="ivx-risk-upload__table">
+          <div className="ivx-risk-upload__row ivx-risk-upload__head">
+            <span>Date</span><span>To/From</span><span>Amount</span><span>Account</span>
+          </div>
+          {TRANSACTIONS.map((transaction, i) => (
+            <div className="ivx-risk-upload__row" key={i} style={{ "--row": i }}>
+              {transaction.map((field, index) => <span key={index}>{field}</span>)}
+            </div>
+          ))}
+          <div className="ivx-risk-upload__fade" />
+        </div>
       </div>
-    </div>
-  );
-}
-
-function Field({ label, value, active }) {
-  return (
-    <div className={cx("ivx-field", active && "is-active")}>
-      <span>{label}</span>
-      <b>{value}</b>
     </div>
   );
 }
