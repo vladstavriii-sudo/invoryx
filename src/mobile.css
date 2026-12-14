@@ -88,49 +88,12 @@
   .learn-grid .learn-card {
     grid-column: 1;
     min-height: 0;
-    aspect-ratio: var(--learn-card-ratio);
-    padding-bottom: calc(var(--learn-art-reserve) + 24px);
     border-radius: 22px;
   }
-  .learn-card-1 {
-    --learn-card-ratio: 760 / 864;
-    --learn-art-width: 92%;
-    --learn-art-left: 4%;
-    --learn-art-reserve: 37%;
-  }
-  .learn-card-2 {
-    --learn-card-ratio: 760 / 830;
-    --learn-art-width: 92%;
-    --learn-art-left: 4%;
-    --learn-art-reserve: 44%;
-  }
-  .learn-card-3 {
-    order: 4;
-    --learn-card-ratio: 760 / 864;
-    --learn-art-width: 91%;
-    --learn-art-left: 0%;
-    --learn-art-reserve: 47%;
-  }
-  .learn-card-4 {
-    --learn-card-ratio: 760 / 908;
-    --learn-art-width: 98%;
-    --learn-art-left: -2%;
-    --learn-art-reserve: 45%;
-  }
-  .learn-card .card-label { padding: 8px 16px; font-size: 14px; }
-  .learn-card .learn-card-copy { margin-top: 16px; }
+  .learn-card-3 { order: 4; }
   .learn-card h3 { font-size: 28px; margin-bottom: 8px; }
   .learn-card p { max-width: none; font-size: 16px; }
   .learn-card .button { margin-top: 16px; }
-  .learn-grid img.learn-artwork {
-    width: var(--learn-art-width);
-    height: auto;
-    left: var(--learn-art-left);
-    right: auto;
-    bottom: 4%;
-  }
-  .learn-artwork-motion { display: none; }
-
   .module-card {
     width: 100%;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);

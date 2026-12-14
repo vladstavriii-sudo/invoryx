@@ -137,7 +137,7 @@ export default function App() {
   useEffect(() => {
     if (!('IntersectionObserver' in window)) return;
 
-    const text = Array.from(document.querySelectorAll('.site-page :is(h2, h3, p, blockquote)'))
+    const text = Array.from(document.querySelectorAll('.site-page :is(h2, h3, p, blockquote, .learn-card)'))
       .filter(element => !element.closest('.hero, .team-profile, .faq-answer, dialog'));
     const observer = new IntersectionObserver(entries => {
       for (const { target, isIntersecting } of entries) {

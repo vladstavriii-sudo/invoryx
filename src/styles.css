@@ -190,7 +190,7 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.045em}
 
 @supports (animation-timeline: view()) and (animation-range: entry 0% entry 90%) {
   @media (prefers-reduced-motion: no-preference) {
-    .site-page :is(.learn-card, .module-body, .module-visual, .process-step, .faq-item) {
+    .site-page :is(.module-body, .module-visual, .process-step, .faq-item) {
       animation:
         card-scroll-enter 1ms cubic-bezier(.35, 0, .35, 1) backwards,
         card-scroll-exit 1ms ease-in forwards;
@@ -206,15 +206,7 @@ h1 em,h2 em{font-family:var(--serif);font-weight:500;letter-spacing:-.045em}
       animation-timeline: --module-reveal, --module-reveal;
     }
 
-    .site-page :is(.learn-card-1, .learn-card-3) {
-      animation-range: entry 0% entry 45%, exit 35% exit 100%;
-    }
-
-    .site-page :is(.learn-card-2, .learn-card-4) {
-      animation-range: entry 45% entry 90%, exit 35% exit 100%;
-    }
-
-    .site-page :is(.learn-card, .module-body, .module-visual, .process-step, .faq-item):focus-within {
+    .site-page :is(.module-body, .module-visual, .process-step, .faq-item):focus-within {
       animation: none;
     }
 
