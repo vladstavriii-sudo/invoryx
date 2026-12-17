@@ -1,10 +1,10 @@
 import { playInteractionSound } from '../../../shared/interactionSound';
 import { RevealWords } from '../../../shared/RevealWords';
 import { useLayoutEffect, useRef } from 'react';
-import foundations from './assets/market-foundations.png';
-import risk from './assets/risk-planning.png';
-import systems from './assets/trading-systems.png';
-import execution from './assets/execution.png';
+import foundations from './assets/market-foundations.webp';
+import risk from './assets/risk-planning.webp';
+import systems from './assets/trading-systems.webp';
+import execution from './assets/execution.webp';
 import marker from './assets/scroll-marker.svg';
 import flower from '../../../shared/assets/flower-mark.svg';
 
@@ -50,7 +50,7 @@ function ModuleCard({ module }: { module: (typeof modules)[number] }) {
           {module.tags.map(tag => <li key={tag}><img src={flower} alt="" /><span>{tag}</span></li>)}
         </ul>
       </div>
-      <div className="module-visual"><img src={module.image} alt="" loading="lazy" /></div>
+      <div className="module-visual"><img src={module.image} alt="" width="960" height="960" decoding="async" /></div>
     </article>
   );
 }
