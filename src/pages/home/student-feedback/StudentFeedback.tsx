@@ -49,8 +49,7 @@ export function StudentFeedback() {
 
   function move(event: MouseEvent<HTMLButtonElement>, direction: number) {
     const element = track.current;
-    const card = element?.querySelector('.feedback-card');
-    if (!element || !card) return;
+    if (!element) return;
 
     const pulse = event.currentTarget.querySelector('.feedback-pulse');
     if (pulse && window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
@@ -66,8 +65,17 @@ export function StudentFeedback() {
       );
     }
 
-    const gap = parseFloat(getComputedStyle(element).columnGap);
-    element.scrollBy({ left: direction * (card.getBoundingClientRect().width + gap) });
+    const cards = Array.from(element.querySelectorAll('.feedback-card'));
+    const trackCenter = element.getBoundingClientRect().left + element.clientWidth / 2;
+    const offsets = cards.map(card => {
+      const { left, width } = card.getBoundingClientRect();
+      return left + width / 2 - trackCenter;
+    });
+    const current = offsets.reduce((closest, offset, index) => (
+      Math.abs(offset) < Math.abs(offsets[closest]) ? index : closest
+    ), 0);
+    const target = offsets[current + direction];
+    if (target !== undefined) element.scrollTo({ left: element.scrollLeft + target });
   }
 
   return (
